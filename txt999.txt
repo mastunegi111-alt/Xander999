@@ -1,0 +1,5004 @@
+local genv = type(getgenv) == "function" and getgenv() or _G
+
+local function mvOmit(arg)
+	return arg
+end
+
+local function mvCrash()
+end
+
+genv.MV_OMIT = mvOmit
+genv.MV_OMIT_CFF = mvOmit
+genv.MV_OMIT_VM = mvOmit
+genv.MV_CFF = mvOmit
+genv.MV_VM = mvOmit
+genv.MV_COMPRESS = mvOmit
+
+genv.MV_ENC_FUNC = function(arg)
+	return arg
+end
+
+genv.MV_ENC_STR = function(arg)
+	return arg
+end
+
+genv.MV_INLINE = mvOmit
+genv.MV_INDEX_TO_NUM = mvOmit
+genv.MV_CRASH = mvCrash
+MV_OMIT = mvOmit
+MV_OMIT_CFF = mvOmit
+MV_OMIT_VM = mvOmit
+MV_CFF = mvOmit
+MV_VM = mvOmit
+MV_COMPRESS = mvOmit
+MV_ENC_FUNC = genv.MV_ENC_FUNC
+MV_ENC_STR = genv.MV_ENC_STR
+MV_INLINE = mvOmit
+MV_INDEX_TO_NUM = mvOmit
+MV_CRASH = mvCrash
+MV_LINE = 0
+
+if game.PlaceId == 79546208627805 then
+	local ok, result = pcall(function()
+		local response = game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/Fn99n_Lobby.lua")
+		local chunk = loadstring(response)
+
+		if type(chunk) ~= "function" then
+			error("Lobby loader returned " .. type(chunk))
+		end
+
+		return chunk()
+	end)
+
+	if not ok then
+		warn("[FN99N] Lobby script failed to load: " .. tostring(result))
+	end
+
+	return
+end
+
+task.spawn(function()
+	do
+		local StarterGui = game:GetService("StarterGui")
+		local genv2 = getgenv and getgenv() or _G
+
+		if genv2.Fn_Running or genv2.fn_running then
+			warn("[Fn] Script is already running.")
+
+			pcall(function()
+				StarterGui:SetCore("SendNotification", { Title = "Xander ss2", Text = "Script already running.", Duration = 6 })
+			end)
+
+			return
+		end
+
+		genv2.Fn_Running = true
+		genv2.fn_running = true
+
+		pcall(function()
+			StarterGui:SetCore("SendNotification", { Title = "Xander ss2", Text = "Loading Script...", Duration = 6 })
+		end)
+	end
+
+	local lib
+	lib = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+	local Players
+	Players = game:GetService("Players")
+	local RunService
+	RunService = game:GetService("RunService")
+	local localPlayer
+	localPlayer = Players.LocalPlayer
+	local ReplicatedStorage
+	ReplicatedStorage = game:GetService("ReplicatedStorage")
+	game:GetService("Lighting")
+	local HttpService, Workspace, ProximityPromptService, tbl, fn, theme, str, n2, fn2, flag
+	local fn3, v2, v3, v4, v6, v7, v8, v9, v10
+	local v11, v12, configManager, json, flag2, flag3, fn4, fn5, fn6, fn7
+	local fn8, fn9
+
+	do
+		local UserInputService = game:GetService("UserInputService")
+		HttpService = game:GetService("HttpService")
+		Workspace = game:GetService("Workspace")
+		ProximityPromptService = game:GetService("ProximityPromptService")
+		local ContentProvider = game:GetService("ContentProvider")
+		local request_ = http_request or request or syn and syn.request or fluxus and fluxus.request
+		local v13 = getcustomasset or getsynasset
+
+		local fn10 = makefolder or function()
+		end
+
+		local tbl2 = { Fetch = function(arg, arg2)
+			local tbl2 = arg2 or {}
+			local rootDir = tbl2.RootDir or "Assets"
+			local str2 = rootDir .. "/" .. (tbl2.SubDir or "Data")
+			local attempts = tbl2.Attempts or 3
+			local minimumSize = tbl2.MinimumSize or 120
+			local proxy = tbl2.Proxy or ""
+			local forceUpdate = tbl2.ForceUpdate or false
+
+			if not isfolder(rootDir) then
+				fn10(rootDir)
+			end
+
+			if not isfolder(str2) then
+				fn10(str2)
+			end
+
+			local tbl3 = {}
+			local tbl4 = {}
+
+			for k, v in pairs(arg) do
+				local str3 = v .. (v:find("?") and "&" or "?") .. "v=" .. tostring(os.time())
+				local str4 = tostring(k):gsub("[^%w_%-]", "")
+				local match = v:match("%.([%w]+)$") or "png"
+				local str5 = string.format("%s/%s.%s", str2, str4, match)
+				local ok, result = pcall(readfile, str5)
+
+				if forceUpdate or not ok or not result or #result < minimumSize then
+					if request_ then
+						for i = 1, attempts do
+							local v14 = request_({ Url = proxy .. str3, Method = "GET" })
+
+							if v14 and v14.StatusCode == 200 and v14.Body and #v14.Body >= minimumSize then
+								writefile(str5, v14.Body)
+								break
+							else
+								task.wait(0.25)
+							end
+						end
+					end
+				end
+
+				if isfile(str5) then
+					local ok2, result2 = pcall(v13, str5)
+
+					if ok2 and result2 then
+						tbl3[k] = { id = result2, ext = match }
+						tbl4[#tbl4 + 1] = result2
+					end
+				end
+			end
+
+			if #tbl4 > 0 then
+				task.spawn(function()
+					pcall(function()
+						ContentProvider:PreloadAsync(tbl4)
+					end)
+				end)
+			end
+
+			return tbl3
+		end }
+
+		tbl = {}
+
+		task.spawn(function()
+			local ok, result = pcall(function()
+				return tbl2.Fetch({
+					owner_icon = "https://raw.githubusercontent.com/caomod2077/test-public/refs/heads/main/Kh%C3%B4ng%20C%C3%B3%20Ti%C3%AAu%20%C4%90%E1%BB%816_20260326105044.png",
+					afkar_icon = "https://raw.githubusercontent.com/afkar-gg/bot-proxy/refs/heads/main/IMG-20250523-WA0002.jpg",
+				}, { ForceUpdate = false })
+			end)
+
+			if ok and type(result) == "table" then
+				tbl = result
+			end
+		end)
+
+		lib:AddTheme({
+			Name = "Mid Summer",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFD194"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FF7E5F"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF5F6D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFF3E0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FFE0B2"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FFD194"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FF8C42"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FF7E5F"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF6A88"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#6B4226"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#8B4513"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#A0522D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#D9B08C"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#C68642"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#B5651D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFE5B4"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FFC87C"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FFAA5C"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFAA5C"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FF7E5F"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF5F6D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FF7F50"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FF6A88"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF5F6D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+		})
+
+		lib:AddTheme({
+			Name = "Lunar Moon",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#232526"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#636363"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#E0E0E0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#1C1C1C"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#3A3A3A"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#636363"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#B0B0B0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#C0C0C0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#E0E0E0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFFFFF"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#D9D9D9"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#BFBFBF"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#A0A0A0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#B0B0B0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#C0C0C0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#101010"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#3A3A3A"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#636363"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#3A3A3A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#636363"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#A2A2A2"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#C0C0C0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#E0E0E0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FFFFFF"), Transparency = 0 },
+			}, { Rotation = 90 }),
+		})
+
+		lib:AddTheme({
+			Name = "Winter Frost",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#D0E8F2"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#A0D4F2"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#70C0F2"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#E0F7FF"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#B0EFFF"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#80E7FF"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#70C0F2"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#50B0E0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#30A0D0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#0D3B66"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#145DA0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#1E81B0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#7FB3D5"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#5FA2C5"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#3F91B5"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#E6F0FA"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#CDE0F5"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#B4D1F0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#50B0E0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#30A0D0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#108FC0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#30A0D0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#108FC0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#0D81B0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+		})
+
+		lib:AddTheme({
+			Name = "Elegant Night",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#3B0D5C"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#6A1B9A"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#9C27B0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#1A001A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#3D003D"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#6A006A"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#9C27B0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#7B1FA2"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#6A1B9A"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFFFFF"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#E0E0E0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#C0C0C0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#B0A0B5"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#9C8FA0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#7B6F8C"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#10001A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#1A0033"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#30004D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#6A1B9A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#9C27B0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#B55BC5"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#9C27B0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#B55BC5"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#D084E0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+		})
+
+		lib:AddTheme({
+			Name = "Lunar Abyss",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#0D0D1A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#1A1A33"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#2E2E5C"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#101026"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#1A1A3D"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#333366"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#2E2E5C"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#404080"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#5050A0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#A0A0FF"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#C0C0FF"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#E0E0FF"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#6060A0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#8080C0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#A0A0E0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#0A0A1A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#1A1A33"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#2E2E5C"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#404080"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#5050A0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#6060C0"), Transparency = 0 },
+			}, { Rotation = 90 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#6060C0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#8080E0"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#A0A0FF"), Transparency = 0 },
+			}, { Rotation = 90 }),
+		})
+
+		lib:AddTheme({
+			Name = "Lunar Eclipse",
+			Accent = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#33001A"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#660033"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#99004D"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Dialog = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#1A0014"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#330028"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#66003F"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Outline = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#99004D"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#CC3366"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF6699"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Text = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#FFE6F0"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FFB3CC"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF80A0"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Placeholder = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#CC6699"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#FF99CC"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FFB3D9"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Background = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#1A0014"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#330028"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#66003F"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Button = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#66003F"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#99004D"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#CC3366"), Transparency = 0 },
+			}, { Rotation = 45 }),
+			Icon = lib:Gradient({
+				["0"] = { Color = Color3.fromHex("#99004D"), Transparency = 0 },
+				["50"] = { Color = Color3.fromHex("#CC3366"), Transparency = 0 },
+				["100"] = { Color = Color3.fromHex("#FF6699"), Transparency = 0 },
+			}, { Rotation = 45 }),
+		})
+
+		local udim2 = UDim2.fromOffset(680, 620)
+		local udim22 = UDim2.fromOffset(580, 350)
+		local function fn11(d)if makefolder and isfolder and not isfolder(d)then pcall(makefolder,d)end end
+		local function fn12(h,l)if not isfile or not readfile or not isfile(h)then return l end local i,k=pcall(function()return  HttpService :JSONDecode(readfile(h))end)return i and type(k)=="table"and k or l end
+		local function fn13(e,f)if type(writefile)~="function"then return false end local g=pcall(function()writefile(e, HttpService :JSONEncode(f))end)return g end
+		fn = function(h)h=tostring(h or""):match"^%s*(.-)%s*$"if h==""then return nil end if h:match"^%d+$"then return"rbxassetid://"..h end return h end
+		fn11("WindUI")
+		fn11("WindUI/99NightsInTheForest")
+		fn11("Xander_99Nights")
+		local json2 = fn12("Xander_99Nights/WindowPrefs.json", {})
+		theme = json2.Theme or "Elegant Night"
+		str = fn(json2.BackgroundImage) or "rbxassetid://133610205520685"
+		n2 = math.clamp(tonumber(json2.BackgroundImageTransparency) or 0.6, 0, 1)
+
+		if not lib:GetThemes()[theme] then
+			theme = "Elegant Night"
+		end
+
+		lib:SetTheme(theme)
+		fn2 = function() fn13 ("Xander_99Nights/WindowPrefs.json",{Theme= theme ,BackgroundImage= str ,BackgroundImageTransparency= n2 })end
+		flag = true
+		local touchEnabled = UserInputService.TouchEnabled
+
+		if player and player.OsPlatform then
+			local osPlatform = player.OsPlatform
+
+			if osPlatform == Enum.Platform.IOS or osPlatform == Enum.Platform.Android then
+				touchEnabled = true
+			end
+		end
+
+		local function fn14(arg, arg2, arg3)
+			local str2 = ""
+			local n = #arg
+
+			for i = 1, n do
+				local n3 = (i - 1) / math.max(n - 1, 1)
+				local n4 = math.floor(arg2.R * 255 + (arg3.R * 255 - arg2.R * 255) * n3)
+				local n5 = math.floor(arg2.G * 255 + (arg3.G * 255 - arg2.G * 255) * n3)
+				local n6 = math.floor(arg2.B * 255 + (arg3.B * 255 - arg2.B * 255) * n3)
+				local str3 = arg:sub(i, i)
+				str2 ..= string.format("<font color=\"rgb(%d,%d,%d)\">%s</font>", n4, n5, n6, str3)
+			end
+
+			return str2
+		end
+
+		local color = Color3.fromRGB
+		fn3 = function(g,h,i,j,k)if not  flag then return end  lib :Notify{Title=g or"Notify",Content=h or"No content",Icon=i or"check",Duration=j or 0b101,Background=k or"rbxassetid://78131090774816"}end
+
+		v2 = lib:CreateWindow({
+			Title = fn14("Xander - 99 NITF", Color3.fromRGB(0, 128, 255), color(255, 140, 0)),
+			Author = "xander.top",
+			Theme = theme,
+			Size = touchEnabled and udim22 or udim2,
+			Folder = "99NightsInTheForest",
+			SideBarWidth = 180,
+			ScrollBarEnabled = true,
+			Icon = "rbxassetid://82225829203828",
+			BackgroundImageTransparency = n2,
+			Background = str,
+		})
+
+		v2:Tag({ Title = "Keyless", Color = Color3.fromHex("#176BE8"), Radius = 8 })
+		v2.IsPC = not touchEnabled
+		v2:SetUIScale(0.9)
+		v2:SetToggleKey(Enum.KeyCode.RightShift)
+		local color2 = Color3.fromRGB
+
+		v2:EditOpenButton({
+			Title = "Open skibidi",
+			Icon = "rbxassetid://86146615808159",
+			CornerRadius = UDim.new(0, 16),
+			StrokeThickness = 2,
+			Draggable = true,
+			Color = ColorSequence.new(Color3.fromRGB(0, 191, 255), color2(255, 105, 180)),
+			Enabled = true,
+		})
+
+		local v14 = v2:Section({ Title = "Home", Icon = "star", Opened = true })
+		task.wait(0.02)
+		v3 = v14:Tab({ Title = "Discord", Icon = "messages-square" })
+		task.wait(0.02)
+		v4 = v14:Tab({ Title = "New Update", Icon = "zap" })
+		task.wait(0.02)
+		v2:Divider()
+		local v15 = v2:Section({ Title = "Features", Icon = "box", Opened = true })
+		task.wait(0.02)
+		v6 = v15:Tab({ Title = "Main", Icon = "terminal" })
+		task.wait(0.02)
+		v7 = v15:Tab({ Title = "Bring", Icon = "package-open" })
+		task.wait(0.02)
+		v8 = v15:Tab({ Title = "Teleport", Icon = "map-pin" })
+		task.wait(0.02)
+		v9 = v15:Tab({ Title = "Local Player", Icon = "user" })
+		task.wait(0.02)
+		v10 = v15:Tab({ Title = "Misc", Icon = "sparkles" })
+		task.wait(0.02)
+		v11 = v15:Tab({ Title = "Tree", Icon = "tree-pine" })
+		task.wait(0.02)
+		v2:Divider()
+		v12 = v2:Tab({ Title = "Settings", Icon = "settings" })
+		task.wait(0.02)
+		configManager = v2.ConfigManager
+		v2.PendingFlags = v2.PendingFlags or {}
+		local json3 = fn12("WindUI/99NightsInTheForest/autosave-state.json", { enabled = true })
+		json = fn12("WindUI/99NightsInTheForest/autoload-state.json", { enabled = false, name = "" })
+		flag2 = json3.enabled ~= false
+		flag3 = true
+		local flag4 = false
+		local autosave = (type(configManager) == "table" or type(configManager) == "userdata") and type(configManager.CreateConfig) == "function" and configManager:CreateConfig("__autosave") or nil
+		fn4 = function() fn13 ("WindUI/99NightsInTheForest/autosave-state.json",{enabled= flag2 })end
+		fn5 = function(e,f) json ={enabled=e==true,name=e and tostring(f or"")or""} fn13 ("WindUI/99NightsInTheForest/autoload-state.json", json )end
+		fn6 = function()if not  flag2 or  flag3 then return end if  autosave then if  v2 .PendingFlags then for b,c in pairs( v2 .PendingFlags)do  autosave :Register(b,c)end end pcall(function() autosave :Save()end)end if  v2 and  v2 .GetFlags and  v2 .GetFlags then local f,G=pcall(function()return  v2 :GetFlags()end)if f and type(G)=="table"then local function F(v,z)if z>0b1000 then return nil end local t=typeof(v)if t=="EnumItem"then return v.Name end if t=="string"or t=="number"or t=="boolean"then return v end if t~="table"then return nil end local E={}for C,y in pairs(v)do local D=F(y,z+1)if D~=nil then E[C]=D end end return E end  fn13 ("WindUI/99NightsInTheForest/autosave-flags.json",F(G,0))end end end
+
+		fn7 = function()
+			task.spawn(function()local Qa,sa=function(g)if type(g)~="string"then return nil end local k=g:match"^%s*(.-)%s*$"if not k or k==""then return nil end if k:find"[%/%\\%:%*%?%\"%<%>%|]"then return nil end return k end,function(z,A)if z==A then return true end if type(z)=="table"and type(A)=="table"then for t,u in pairs(z)do if A[t]~=u then return false end end for x,y in pairs(A)do if z[x]~=y then return false end end return true end if tostring(z)==tostring(A)then return true end return false end local Ta=function(Ha)if not Ha or not Ha.Path then return false end local H=readfile or function()return nil end local N=H(Ha.Path)if not N or N==""then return false end local O,Ia=pcall(function()return  HttpService :JSONDecode(N)end)if not O or type(Ia)~="table"then return false end local Y=Ia.__elements or Ia if type(Y)~="table"then return false end if  v2 .PendingFlags then for V,W in pairs( v2 .PendingFlags)do Ha:Register(V,W)end end local Ga=0 for da,ka in pairs(Y)do local Aa=Ha.Elements and Ha.Elements[da]or( v2 .PendingFlags and  v2 .PendingFlags[da])if Aa and type(ka)=="table"then local Da,Ba,ta=ka.value,ka.__type or Aa.__type,Aa.Value if Ba=="Slider"and type(ta)=="table"and ta.Default~=nil then ta=ta.Default end if not sa(ta,Da)then pcall(function()if Ba=="Dropdown"and Aa.Select then Aa:Select(Da)elseif Aa.Set then Aa:Set(Ba=="Slider"and tonumber(Da)or Da)end end)Ga=Ga+1 if Ga%0b110==0 then  RunService .Heartbeat:Wait()end end end end Ha.CustomData=Ia.__custom or{}return true end task.wait(0.1) flag3 =true local Va=false if  v2 .PendingFlags and  autosave then for Ka,La in pairs( v2 .PendingFlags)do  autosave :Register(Ka,La)end end if  flag2 and  autosave and isfile and  autosave .Path and isfile( autosave .Path)then Va=Ta( autosave )if Va then  fn3 ("Config","Auto save restored","check",0b11)end end if not Va and  configManager and  json .enabled and Qa( json .name)then selectedConfigName= json .name local Ua= configManager :CreateConfig( json .name)Va=Ta(Ua)if Va then  fn3 ("Config","Auto loaded: ".. json .name,"check",0b11)end end  RunService .Heartbeat:Wait() flag3 =false end)
+		end
+
+		fn8 = function()
+			if not flag2 or flag4 then
+				return
+			end
+			flag4 = true
+
+			task.delay(0.75, function()
+				flag4 = false
+				fn6()
+			end)
+		end
+
+		local function fn15(d)local h={}for f,g in pairs(d or{})do h[f]=g end return h end
+		local function fn16(d)local f=tostring(d or"Control"):gsub("[^%w]+","_"):gsub("^_+",""):gsub("_+$","")return f~=""and f or"Control"end
+		local function fn17(f)return type(f)=="table"and(f.Value or f.Title)or f end
+
+		local function fn18(arg)
+			local tbl3 = {}
+			local v = ipairs
+			local tbl4 = arg or {}
+
+			for _, v16 in v(tbl4) do
+				table.insert(tbl3, v16)
+			end
+
+			return tbl3
+		end
+
+		local function fn19(arg)
+			local tbl3 = { "Select All" }
+			local v = ipairs
+			local tbl4 = arg or {}
+
+			for _, v16 in v(tbl4) do
+				local v17 = fn17(v16)
+
+				if v17 and v17 ~= "Select All" then
+					table.insert(tbl3, v16)
+				end
+			end
+
+			return tbl3
+		end
+
+		local function fn20(arg)
+			local v = pairs
+			local tbl3 = arg or {}
+
+			for k, v16 in v(tbl3) do
+				if (type(k) == "number" and fn17(v16) or v16 == true and k or nil) == "Select All" then
+					return true
+				end
+			end
+
+			return false
+		end
+
+		local function fn21(arg, arg2)
+			if not fn20(arg) then
+				return arg
+			end
+			local tbl3 = {}
+			local v = ipairs
+			local tbl4 = arg2 or {}
+
+			for _, v16 in v(tbl4) do
+				local flag5 = type(v16) == "table" and v16.Locked == true
+				local flag6 = type(v16) == "table" and v16.Type == "Divider"
+				local v17 = fn17(v16)
+
+				if not flag5 and not flag6 and v17 ~= nil and v17 ~= "Select All" then
+					table.insert(tbl3, v17)
+				end
+			end
+
+			return tbl3
+		end
+
+		fn9 = function(arg, arg2)
+			if not arg or arg.__XanderConfigTracked then
+				return arg
+			end
+			arg.__XanderConfigTracked = true
+
+			for _, v in ipairs({ "Toggle", "Dropdown", "Slider", "Input", "Colorpicker", "Keybind" }) do
+				local v16 = arg[v]
+
+				if v16 then
+					arg[v] = function(arg3, arg4, ...)
+						local flag5 = type(arg4) == "table" and fn15(arg4) or arg4
+
+						if type(flag5) == "table" and not flag5.Flag and arg2 then
+							flag5.Flag = arg2 .. "_" .. v .. "_" .. fn16(flag5.Title)
+						end
+
+						local v17 = nil
+
+						if v == "Dropdown" and type(flag5) == "table" and flag5.Multi then
+							v17 = fn18(flag5.Values)
+							flag5.Values = fn19(v17)
+						end
+
+						local callback = type(flag5) == "table" and flag5.Callback or nil
+
+						if type(callback) == "function" then
+							flag5.Callback = function(f,...)if not  flag3 then  fn8 ()end if  v17 then f= fn21 (f, v17 )end local h=table.pack( callback (f,...))return table.unpack(h,1,h.n)end
+						end
+
+						local v18 = v16(arg3, flag5, ...)
+
+						if v18 and type(flag5) == "table" and flag5.Flag then
+							local v19 = v2
+							v19.PendingFlags = v19.PendingFlags or {}
+							v2.PendingFlags[flag5.Flag] = v18
+
+							if autosave then
+								autosave:Register(flag5.Flag, v18)
+							end
+						end
+
+						if v17 and v18 and v18.Refresh then
+							local refresh = v18.Refresh
+
+							v18.Refresh = function(arg5, arg6)
+								v17 = fn18(arg6)
+								local v19 = fn19(v17)
+								return refresh(arg5, v19)
+							end
+						end
+
+						return v18
+					end
+				end
+			end
+
+			for _, v in ipairs({ "Button", "Paragraph", "Divider", "Space" }) do
+				local v16 = arg[v]
+
+				if v16 then
+					arg[v] = function(arg3, arg4, ...)
+						return v16(arg3, arg4, ...)
+					end
+				end
+			end
+
+			return arg
+		end
+
+		local function fn22(arg, arg2)
+			if not arg or arg.__XanderTabTracked then
+				return
+			end
+			arg.__XanderTabTracked = true
+			local section = arg.Section
+
+			if section then
+				arg.Section = function(arg3, arg4, ...)
+					local configFlagKey = type(arg4) == "table" and (arg4.ConfigFlagKey or arg4.Title) or "Section"
+					local flag5 = type(arg4) == "table" and fn15(arg4) or arg4
+
+					if type(flag5) == "table" then
+						flag5.ConfigFlagKey = nil
+					end
+
+					return (fn9(section(arg3, flag5, ...), arg2 and arg2 .. "_" .. fn16(configFlagKey) or nil))
+				end
+			end
+
+			for _, v in ipairs({
+				"Toggle",
+				"Dropdown",
+				"Slider",
+				"Input",
+				"Colorpicker",
+				"Keybind",
+				"Button",
+				"Paragraph",
+				"Divider",
+				"Space",
+			}) do
+				local v16 = arg[v]
+
+				if v16 then
+					arg[v] = function(arg3, arg4, ...)
+						return v16(arg3, arg4, ...)
+					end
+				end
+			end
+		end
+
+		fn22(v3, "Discord")
+		fn22(v4, "NewUpdate")
+		fn22(v6, "Main")
+		fn22(v7, "Bring")
+		fn22(v8, "Teleport")
+		fn22(v9, "LocalPlayer")
+		fn22(v10, "Misc")
+		fn22(v11, "Tree")
+		fn22(v12, "Settings")
+	end
+
+	local items
+	items = Workspace:WaitForChild("Items", 5) or Workspace:FindFirstChild("Items") or Workspace
+	local connection
+	local tbl2 = {}
+	connection = nil
+
+	for k in pairs(lib:GetThemes()) do
+		table.insert(tbl2, k)
+	end
+
+	local fn10
+
+	fn10 = function(arg)
+		if #arg == 0 then
+			return
+		end
+		local cFrame = (localPlayer.Character or localPlayer.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart").CFrame
+
+		if _G.ItemToPos == "Campfire" then
+			cFrame = CFrame.new(0, 18, 0)
+		elseif _G.ItemToPos == "Scrapper" then
+			local scrapper = Workspace.Map.Campground:FindFirstChild("Scrapper")
+			local basePart = scrapper and scrapper:FindFirstChildWhichIsA("BasePart")
+
+			if basePart then
+				cFrame = basePart.CFrame + Vector3.new(0, 15, 0)
+			end
+		end
+
+		local requestStartDraggingItem = ReplicatedStorage.RemoteEvents.RequestStartDraggingItem
+		local stopDraggingItem = ReplicatedStorage.RemoteEvents.StopDraggingItem
+
+		for _, child in ipairs(items:GetChildren()) do
+			local primaryPart = child:IsA("Model") and child.PrimaryPart
+
+			if primaryPart then
+				local v = string
+				primaryPart = not v.find(v.lower(child.Name), "chest", 1, true)
+			end
+
+			if primaryPart and table.find(arg, child.Name) then
+				local primaryPart2 = child.PrimaryPart
+
+				pcall(function()
+					requestStartDraggingItem:FireServer(child)
+				end)
+
+				child:PivotTo(cFrame + Vector3.new(0, 2, 0))
+				primaryPart2.AssemblyLinearVelocity = Vector3.new(0, -25, 0)
+
+				pcall(function()
+					stopDraggingItem:FireServer(child)
+				end)
+			end
+		end
+	end
+
+	local fn11
+
+	fn11 = function(arg)
+		if #arg == 0 then
+			return
+		end
+		local cFrame = (localPlayer.Character or localPlayer.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart").CFrame
+
+		if _G.ItemToPos == "Campfire" then
+			cFrame = CFrame.new(0, 18, 0)
+		elseif _G.ItemToPos == "Scrapper" then
+			local scrapper = Workspace.Map.Campground:FindFirstChild("Scrapper")
+			local basePart = scrapper and scrapper:FindFirstChildWhichIsA("BasePart")
+
+			if basePart then
+				cFrame = basePart.CFrame + Vector3.new(0, 15, 0)
+			end
+		end
+
+		local requestStartDraggingItem = ReplicatedStorage.RemoteEvents.RequestStartDraggingItem
+		local stopDraggingItem = ReplicatedStorage.RemoteEvents.StopDraggingItem
+
+		for _, child in ipairs(items:GetChildren()) do
+			local primaryPart = child:IsA("Model") and child.PrimaryPart
+
+			if primaryPart then
+				local v = string
+				primaryPart = not v.find(v.lower(child.Name), "chest", 1, true)
+			end
+
+			if primaryPart and table.find(arg, child.Name) then
+				local primaryPart2 = child.PrimaryPart
+
+				pcall(function()
+					requestStartDraggingItem:FireServer(child)
+				end)
+
+				child:PivotTo(cFrame + Vector3.new(0, 2, 0))
+				primaryPart2.AssemblyLinearVelocity = Vector3.new(0, -25, 0)
+
+				pcall(function()
+					stopDraggingItem:FireServer(child)
+				end)
+
+				task.wait(0.05)
+			end
+		end
+	end
+
+	local localPlayer2
+	localPlayer2 = game.Players.LocalPlayer
+
+	if not localPlayer2.Character then
+		localPlayer2.CharacterAdded:Wait()
+	end
+
+	local remoteEvents
+	remoteEvents = game.ReplicatedStorage:WaitForChild("RemoteEvents", 5)
+	local characters, v13
+
+	do
+		local inventory = localPlayer2:WaitForChild("Inventory", 5)
+		characters = workspace:WaitForChild("Characters", 5)
+		local v = _G
+		v.KillAura = false
+		v.KillAuraRange = 100
+		v.GunAura = false
+		v.GunAuraRange = 150
+		v.ChopAura = false
+		v.ChopAuraRange = 100
+		v.ChopTreeType = {}
+		v6:Space()
+
+		v13 = v6:Section({
+			Title = "Combat Aura",
+			ConfigFlagKey = "Kill Aura",
+			Icon = "swords",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		local overlapParams = OverlapParams.new()
+		overlapParams.FilterType = Enum.RaycastFilterType.Include
+		overlapParams.FilterDescendantsInstances = { characters }
+		overlapParams.MaxParts = 0
+		local genv2 = getgenv()
+		local Client = require(localPlayer2.PlayerScripts:WaitForChild("Client"))
+		local tbl3 = { ["Lost Child"] = true, Pelt = true, Deer = true, PeltTrader = true, Ram = true, Owl = true }
+
+		local function fn12(arg)
+			for k in pairs(tbl3) do
+				if string.find(arg, k, 1, true) then
+					return true
+				end
+			end
+
+			return false
+		end
+
+		local function fn13(arg)
+			local model = arg:FindFirstAncestorOfClass("Model")
+
+			while model and model.Parent ~= characters do
+				local parent = model.Parent
+				model = parent and parent:IsA("Model") and parent or parent and parent:FindFirstAncestorOfClass("Model")
+			end
+
+			return model
+		end
+
+		local function fn14(arg)
+			local parent = arg
+
+			while parent and parent ~= Workspace do
+				if parent:IsA("Model") then
+					local attribute = parent:GetAttribute("Resource")
+					if attribute == "IceBlock" or attribute == "MeteorNode" then
+						return parent, attribute
+					end
+				end
+
+				parent = parent.Parent
+			end
+
+			return fn13(arg), nil
+		end
+
+		v13:Toggle({
+			Title = "Kill Aura",
+			Default = false,
+			Callback = function(e)_G.KillAura=e  genv2 .__FN99KillAuraRunId=( genv2 .__FN99KillAuraRunId or 0)+1 local Mb= genv2 .__FN99KillAuraRunId if not e then return end task.spawn(function()while _G.KillAura and  genv2 .__FN99KillAuraRunId==Mb do local m= localPlayer2 .Character local Ib=m and m:FindFirstChild"HumanoidRootPart"if not Ib then task.wait(0.15)continue end local u for i,q in ipairs(m:GetChildren())do if q:IsA"Model"and q:GetAttribute"WeaponDamage"then u=q break end end if not u then task.wait(0.12)continue end local x,Gb=(u:GetAttribute"WeaponDamage")for i,A in ipairs( inventory :GetChildren())do if A:IsA"Model"and A:GetAttribute"WeaponDamage"==x and A:GetAttribute"Owner"then Gb=A break end end if not Gb then task.wait(0.12)continue end local I,H={ characters }, Workspace :FindFirstChild"Map"and  Workspace .Map:FindFirstChild"Landmarks"if H then I[#I+1]=H end  overlapParams .FilterDescendantsInstances=I local ra,_a,ga={},{},os.clock()for i,P in ipairs( Workspace :GetPartBoundsInRadius(Ib.Position,tonumber(_G.KillAuraRange)or 0x64, overlapParams ))do local da,ea= fn14 (P)local X=ea~=nil if da and not _a[da]and(X or da:FindFirstChild"HumanoidRootPart")and(X or not  fn12 (da.Name))then _a[da]=true ra[#ra+1]={Object=da,Resource=ea}end if os.clock()-ga>=0.002 then task.wait()ga=os.clock()end end local pa,Kb,Lb=1,0,math.min(0b1000,#ra)for bc=1,Lb do task.spawn(function()while _G.KillAura and  genv2 .__FN99KillAuraRunId==Mb do local sa=pa pa+=1 local La=ra[sa]if not La then break end local Fb,Hb=La.Object,Gb:GetAttribute"Owner"if Hb and Fb.Parent then if La.Resource then local Fa=Gb:GetAttribute"ToolName"if not Fa or Fb:GetAttribute("AllowTool_"..Fa)~=true then continue end local ab,Oa=tonumber(Gb:GetAttribute"WeaponResourceDamage")or tonumber(Gb:GetAttribute"WeaponDamage")or 0,tonumber(Gb:GetAttribute"IceDamageMultiplier")if La.Resource=="IceBlock"and Oa then ab*=Oa end local Ta,db=getthreadidentity or getidentity,setthreadidentity or setidentity local eb=type(Ta)=="function"and Ta()or nil if type(db)=="function"then pcall(db,0b10)end local fb,xb,Eb=pcall( Client .EnemyHandler.ApplyLocalDamage,Fb,ab)if type(db)=="function"and eb~=nil then pcall(db,eb)end if fb and xb then local zb,pb=false,Fb:FindFirstChild"HitRegisters"if pb then local rb,sb=tonumber(Fb:GetAttribute"Health")or math.huge,0 pcall(function()sb= Client .EnemyHandler.GetLocalHealthRegistered(pb)end)zb=rb-sb<=0 end local Ab,Cb=pcall(function()return  remoteEvents .ToolDamageObject:InvokeServer(Fb,Gb,xb,Ib.CFrame,zb)end)if not(Ab and type(Cb)=="table"and Cb.Success==true)and type(Eb)=="function"then pcall(Eb)end end else pcall(function() remoteEvents .ToolDamageObject:InvokeServer(Fb,Gb,"30_"..Hb,Ib.CFrame)end)end end end Kb+=1 end)end while Kb<Lb and _G.KillAura and  genv2 .__FN99KillAuraRunId==Mb do task.wait()end task.wait(0.05)end end)end,
+		})
+	end
+
+	v13:Slider({
+		Title = "Kill Aura Range",
+		Step = 1,
+		Value = { Min = 0, Max = 150, Default = 100 },
+		Callback = function(c)_G.KillAuraRange=tonumber(c)end,
+	})
+
+	local genv2 = getgenv()
+	genv2.__FN99LiveGunAuraVersion = (genv2.__FN99LiveGunAuraVersion or 0) + 1
+	genv2.__FN99GunReloadFixVersion = (genv2.__FN99GunReloadFixVersion or 0) + 1
+
+	do
+		local Client = require(localPlayer2.PlayerScripts:WaitForChild("Client"))
+		local n = 0
+		local overlapParams = OverlapParams.new()
+		local v14 = nil
+		overlapParams.FilterType = Enum.RaycastFilterType.Include
+		overlapParams.FilterDescendantsInstances = { characters }
+		overlapParams.MaxParts = 0
+
+		local function fn12(arg, arg2, arg3)
+			if type(arg) ~= "table" or not arg3 and rawget(arg, "Equipped") ~= true then
+				return false
+			end
+			local character = localPlayer2.Character
+			local value = rawget(arg, "RealModel")
+			local value2 = rawget(arg, "Model")
+			return typeof(value) == "Instance" and value == arg2 and value:IsDescendantOf(localPlayer2) and value:GetAttribute("ToolName") == "Firearm" and typeof(value2) == "Instance" and typeof(character) == "Instance" and value2:IsDescendantOf(character) and value2:FindFirstChild("Barrel", true) ~= nil
+		end
+
+		local function fn13()
+			local v = Client.InventoryHandler.GetCurrentlyEquipped()
+			if typeof(v) ~= "Instance" or v:GetAttribute("ToolName") ~= "Firearm" then
+				v14 = nil
+				return nil
+			end
+			local v15 = Client.InventoryHandler.GetCurrentlyEquippedClass()
+			local value = type(v15) == "table" and rawget(v15, "Tool") or nil
+			if fn12(value, v, true) then
+				v14 = value
+				return value
+			end
+
+			if fn12(v14, v, false) then
+				return v14
+			end
+			v14 = nil
+			if os.clock() - n < 1 then
+				return nil
+			end
+			n = os.clock()
+			if type(getgc) ~= "function" then
+				return nil
+			end
+			local ok, result = pcall(getgc, true)
+			if not ok or type(result) ~= "table" then
+				return nil
+			end
+
+			for _, v16 in ipairs(result) do
+				if fn12(v16, v, false) then
+					local v17 = getmetatable(v16)
+					if type(rawget(v16, "Reload") or type(v17) == "table" and rawget(v17, "Reload")) == "function" then
+						v14 = v16
+						return v16
+					end
+				end
+			end
+
+			return nil
+		end
+
+		local function fn14(arg)
+			local n3 = tonumber(_G.GunAuraRange) or 150
+			local tbl3 = {}
+			local v = nil
+			local v15 = nil
+			overlapParams.FilterDescendantsInstances = { characters }
+
+			for _, v16 in ipairs(Workspace:GetPartBoundsInRadius(arg, n3, overlapParams)) do
+				local model = v16:FindFirstAncestorOfClass("Model")
+
+				while model and model.Parent ~= characters do
+					local parent = model.Parent
+					model = parent and parent:IsA("Model") and parent or parent and parent:FindFirstAncestorOfClass("Model")
+				end
+
+				if not (not model or tbl3[model]) then
+					tbl3[model] = true
+
+					if not (not model:IsA("Model") or not model:HasTag("NPC") or model:GetAttribute("NotAttackable") or model:GetAttribute("NotDamageable") or model:GetAttribute("Destroyed") or model:GetAttribute("Dead") or model:GetAttribute("Lost") or model:GetAttribute("CanBeBagged") or model:GetAttribute("Tamed") and model.Name ~= "Chick") then
+						local head = model:FindFirstChild("Head")
+
+						if head and not head:IsA("BasePart") then
+							head = head:FindFirstChildWhichIsA("BasePart", true)
+						end
+
+						local humanoidRootPart = head or model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
+
+						if humanoidRootPart and humanoidRootPart:IsA("BasePart") then
+							local magnitude = (humanoidRootPart.Position - arg).Magnitude
+
+							if magnitude <= n3 then
+								v = humanoidRootPart
+								v15 = model
+								n3 = magnitude
+							end
+						end
+					end
+				end
+			end
+
+			return v15, v, n3
+		end
+
+		local function fn15(arg)
+			if type(arg) ~= "table" or type(rawget(arg, "Ammo")) ~= "number" or type(rawget(arg, "MagazineSize")) ~= "number" or arg.Ammo >= arg.MagazineSize then
+				return
+			end
+			local value = rawget(arg, "RealModel")
+			if typeof(value) ~= "Instance" then
+				return
+			end
+			local now = os.clock()
+			if now < (tonumber(rawget(arg, "__FN99NextReloadAttempt")) or 0) then
+				return
+			end
+			arg.__FN99NextReloadAttempt = now + 0.2
+			local attribute = value:GetAttribute("ServerReloading")
+
+			if not attribute then
+				attribute = (value:GetAttribute("AmmoType") or "RifleAmmo") == "Energy"
+			end
+
+			if attribute then
+				return
+			end
+			arg.Reloading = true
+
+			local ok, result = pcall(function()
+				return Client.Events.RequestReloadFirearm:InvokeServer(value)
+			end)
+
+			arg.Reloading = false
+
+			if ok and type(result) == "table" and result.Success == true and type(result.Ammo) == "number" then
+				arg.Ammo = result.Ammo
+				arg.__FN99NextReloadAttempt = 0
+				local num = tonumber(value:GetAttribute("ReloadFinishTime"))
+
+				if num and num > time() then
+					value:SetAttribute("ReloadFinishTime", time())
+				end
+
+				local v = getmetatable(arg)
+				local value2 = rawget(arg, "UpdateAmmo") or type(v) == "table" and rawget(v, "UpdateAmmo")
+
+				if type(value2) == "function" then
+					pcall(value2, arg)
+				end
+			end
+		end
+
+		local function fn16(arg)
+			local v = getmetatable(arg)
+			local value = rawget(arg, "UpdateAmmo") or type(v) == "table" and rawget(v, "UpdateAmmo")
+
+			if type(value) == "function" then
+				pcall(value, arg)
+			end
+		end
+
+		local function fn17(arg, arg2, arg3)
+			if type(arg) ~= "table" or typeof(arg2) ~= "Instance" or typeof(arg3) ~= "Instance" or not arg2:IsDescendantOf(characters) or not arg3:IsDescendantOf(arg2) then
+				return false
+			end
+			local value = rawget(arg, "RealModel")
+			if typeof(value) ~= "Instance" or not value:IsDescendantOf(localPlayer2) then
+				return false
+			end
+			local attribute = value:GetAttribute("AmmoType") or "RifleAmmo"
+
+			if attribute == "Energy" then
+				if not Client.EnergyResourceClient.CanUseEnergy(arg.EnergyCost) then
+					return false
+				end
+			elseif type(rawget(arg, "Ammo")) ~= "number" or arg.Ammo <= 0 then
+				fn15(arg)
+				if type(rawget(arg, "Ammo")) ~= "number" or arg.Ammo <= 0 then
+					return false
+				end
+			end
+
+			local n3 = math.max(tonumber(rawget(arg, "FireRate")) or 1, 0.08)
+			if time() < (tonumber(rawget(arg, "LastFired")) or 0) + n3 then
+				return false
+			end
+			arg.LastFired = time()
+			local v = Client.ProjectileClass.GetProjectileId()
+
+			local ok, result = pcall(function()
+				return Client.Events.RegisterProjectile:InvokeServer(value, v)
+			end)
+
+			if not ok or type(result) ~= "table" or result.Success ~= true then
+				return false
+			end
+
+			if attribute == "Energy" then
+				Client.EnergyResourceClient.ConsumeEnergy(arg.EnergyCost)
+			else
+				arg.Ammo = math.max(0, arg.Ammo - 1)
+				fn16(arg)
+			end
+
+			local n4 = tonumber(rawget(arg, "ProjectileDamage")) or tonumber(value:GetAttribute("ProjectileDamage")) or 0
+
+			if arg3.Name == "Head" and not rawget(arg, "ExplosionRadius") then
+				n4 *= Client.GlobalSettings.HeadshotMultiplier or 1
+			end
+
+			local flag4 = localPlayer2:GetAttribute("Class") == "Cyborg"
+
+			if flag4 then
+				flag4 = (localPlayer2:GetAttribute("ClassLevel") or 1) >= 2
+			end
+
+			if flag4 and attribute == "Energy" then
+				n4 *= 1.25
+			end
+
+			if arg2:HasTag("Turret") then
+				n4 *= Client.GlobalSettings.TurretRangedDamageMultiplier or 1
+			end
+
+			local num = tonumber(rawget(arg, "ExplosionRadius")) or tonumber(value:GetAttribute("ExplosionRadius"))
+			local v15, ok2, result2
+
+			if num then
+				local v16 = Client
+				local v17 = v16.EnemyHandler.GetHitRegId()
+				local v18
+				v18, v15 = Client.EnemyHandler.ApplyLocalDamage(arg2, v16.CombatUtility.GetExplosiveDamage(n4, 0, num), v17)
+
+				ok2, result2 = pcall(function()
+					return Client.Events.ExplosiveProjectileDamageEnemy:InvokeServer({ { Model = arg2, Distance = 0 } }, v, v17, arg3.Position)
+				end)
+			else
+				local v16
+				v16, v15 = Client.EnemyHandler.ApplyLocalDamage(arg2, n4)
+				if not v16 then
+					return false
+				end
+
+				ok2, result2 = pcall(function()
+					return Client.Events.ProjectileDamageEnemy:InvokeServer(arg2, v, v16, arg3)
+				end)
+			end
+
+			local flag5 = ok2 and type(result2) == "table" and result2.Success == true
+
+			if not flag5 and type(v15) == "function" then
+				pcall(v15)
+			end
+
+			if flag5 and attribute ~= "Energy" and type(rawget(arg, "Ammo")) == "number" and arg.Ammo <= 0 then
+				task.spawn(fn15, arg)
+			end
+
+			return flag5
+		end
+
+		v13:Toggle({
+			Title = "Gun Aura",
+			Default = false,
+			Callback = function(e)_G.GunAura=e _G.__FN99GunAuraLoopVersion=(tonumber(_G.__FN99GunAuraLoopVersion)or 0)+1 local f=_G.__FN99GunAuraLoopVersion if not e then return end task.spawn(function()while _G.GunAura and _G.__FN99GunAuraLoopVersion==f do local Y=0.1 pcall(function()local k= localPlayer2 .Character local A=k and k:FindFirstChild"HumanoidRootPart"local V=A and  fn13 ()if not V then return end if type(rawget(V,"Ammo"))=="number"and V.Ammo<=0 then  fn15 (V)end local v=rawget(V,"Model")local z=typeof(v)=="Instance"and v:FindFirstChild("Barrel",true)local D=z and z:IsA"BasePart"and z.Position or A.Position local O,P= fn14 (D)if O and P then local K,S=getthreadidentity or getidentity,setthreadidentity or setidentity local T=type(K)=="function"and K()or nil if type(S)=="function"then pcall(S,0b10)end pcall( fn17 ,V,O,P)if type(S)=="function"and T~=nil then pcall(S,T)end end local X=math.max(tonumber(rawget(V,"FireRate"))or 0.1,0.05)Y=math.clamp(X*0.5,0.05,0.15)end)task.wait(Y)end end)end,
+		})
+	end
+
+	v13:Slider({
+		Title = "Gun Aura Range",
+		Step = 1,
+		Value = { Min = 10, Max = 500, Default = 150 },
+		Callback = function(c)_G.GunAuraRange=tonumber(c)or 0x96 end,
+	})
+
+	RunService.Heartbeat:Wait()
+
+	do
+		local v = v6:Section({ Title = "Tree Aura", Icon = "axe", Box = true, BoxBorder = true, Opened = true })
+
+		v:Slider({
+			Title = "Chop Aura Range",
+			Step = 1,
+			Value = { Min = 50, Max = 150, Default = 100 },
+			Callback = function(c)_G.ChopAuraRange=tonumber(c)end,
+		})
+
+		local tbl3 = {}
+		local function fn12(i)return i and i:IsA"Model"and i:GetAttribute"Resource"=="Tree"and(i:GetAttribute"AllowTool_GenericAxe"==true or i:GetAttribute"AllowTool_Chainsaw"==true or(i:FindFirstChild"Trunk"and i:FindFirstChild"HitRegisters"))end
+
+		local function fn13()
+			local tbl4 = {}
+
+			for k in pairs(tbl3) do
+				table.insert(tbl4, k)
+			end
+
+			table.sort(tbl4, function(arg, arg2)
+				return string.lower(arg) < string.lower(arg2)
+			end)
+
+			return tbl4
+		end
+
+		local function fn14(arg)
+			if not arg then
+				return
+			end
+
+			if fn12(arg) then
+				tbl3[arg.Name] = true
+			end
+
+			local now = os.clock()
+
+			for _, descendant in ipairs(arg:GetDescendants()) do
+				if fn12(descendant) then
+					tbl3[descendant.Name] = true
+				end
+
+				if os.clock() - now >= 0.002 then
+					task.wait()
+					now = os.clock()
+				end
+			end
+		end
+
+		local map = workspace:FindFirstChild("Map")
+
+		if map then
+			fn14(map:FindFirstChild("Foliage"))
+			fn14(map:FindFirstChild("Landmarks"))
+		end
+
+		local v14 = v:Dropdown({
+			Title = "Tree Type",
+			Flag = "Main_TreeAura_Dropdown_Tree_Type_v2",
+			Values = fn13(),
+			Value = { "Select All" },
+			Multi = true,
+			Callback = function(c)_G.ChopTreeType=c end,
+		})
+
+		local flag4 = false
+		local function fn15(e)if not  fn12 (e)then return end if  tbl3 [e.Name]then return end  tbl3 [e.Name]=true if  flag4 then return end  flag4 =true task.delay(0.4,function() flag4 =false if  v14 then  v14 :Refresh( fn13 ())end end)end
+
+		if getgenv().__FN99TreeCatalogConnections then
+			for _, fN99TreeCatalogConnection in ipairs(getgenv().__FN99TreeCatalogConnections) do
+				pcall(function()
+					fN99TreeCatalogConnection:Disconnect()
+				end)
+			end
+		end
+
+		getgenv().__FN99TreeCatalogConnections = {}
+		local function fn16(d)if not d then return end table.insert(getgenv().__FN99TreeCatalogConnections,d.DescendantAdded:Connect(function(i)local j=i:IsA"Model"and i or i:FindFirstAncestorOfClass"Model"task.defer(function() fn15 (j)end)end))end
+
+		if map then
+			fn16(map:FindFirstChild("Foliage"))
+			fn16(map:FindFirstChild("Landmarks"))
+		end
+
+		local overlapParams = OverlapParams.new()
+		overlapParams.FilterType = Enum.RaycastFilterType.Include
+		overlapParams.MaxParts = 0
+		local genv3 = getgenv()
+
+		local function fn17(arg, arg2)
+			while arg and arg ~= arg2 do
+				if fn12(arg) then
+					return arg
+				end
+				arg = arg.Parent
+			end
+
+			return nil
+		end
+
+		v:Toggle({
+			Title = "Tree Aura",
+			Default = false,
+			Callback = function(e)_G.ChopAura=e  genv3 .__FN99ChopAuraRunId=( genv3 .__FN99ChopAuraRunId or 0)+1 local Na= genv3 .__FN99ChopAuraRunId if not e then return end task.spawn(function()while _G.ChopAura and  genv3 .__FN99ChopAuraRunId==Na do local x= localPlayer2 .Character local Ja,G,ca=x and x:FindFirstChild"HumanoidRootPart", localPlayer2 :FindFirstChild"Inventory", Workspace :FindFirstChild"Map"local R,S=ca and ca:FindFirstChild"Foliage",ca and ca:FindFirstChild"Landmarks"if not Ja or not G or not R or not S then task.wait(0.35)continue end local F for bc,B in ipairs(x:GetChildren())do if B:IsA"Model"and B:GetAttribute"WeaponResourceDamage"then F=B break end end if not F then task.wait(0.3)continue end local J,Ha=(F:GetAttribute"WeaponResourceDamage")for be,M in ipairs(G:GetChildren())do if M:IsA"Model"and M:GetAttribute"WeaponResourceDamage"==J and M:GetAttribute"Owner"then Ha=M break end end if not Ha then task.wait(0.3)continue end local ga={}for bf,Q in ipairs(_G.ChopTreeType or{})do ga[Q]=true end  overlapParams .FilterDescendantsInstances={R,S}local ia,za,oa,Y={},{},os.clock(),tonumber(_G.ChopAuraRange)or 0b1100100 for bj,ba in ipairs( Workspace :GetPartBoundsInRadius(Ja.Position,Y, overlapParams ))do if not _G.ChopAura or  genv3 .__FN99ChopAuraRunId~=Na then break end local ma= fn17 (ba,ca)if ma and not ia[ma]and ga[ma.Name]then ia[ma]=true za[#za+1]=ma end if os.clock()-oa>=0.002 then task.wait()oa=os.clock()end end local xa,La,Ma=1,0,math.min(0b1000,#za)for bm=1,Ma do task.spawn(function()while _G.ChopAura and  genv3 .__FN99ChopAuraRunId==Na do local Aa=xa xa+=1 local Ga=za[Aa]if not Ga then break end local Ia=Ha:GetAttribute"Owner"if Ia and Ga.Parent then pcall(function() remoteEvents .ToolDamageObject:InvokeServer(Ga,Ha,"28_"..Ia,Ja.CFrame)end)end end La+=1 end)end while La<Ma and _G.ChopAura and  genv3 .__FN99ChopAuraRunId==Na do task.wait()end task.wait(0.05)end end)end,
+		})
+	end
+
+	v6:Space()
+
+	local v14 = v6:Section({
+		Title = "Creature Control",
+		ConfigFlagKey = "Stun",
+		Icon = "zap",
+		Box = true,
+		BoxBorder = true,
+		Opened = true,
+	})
+
+	v14:Toggle({
+		Title = "Auto Stun Deer",
+		Default = false,
+		Callback = function(d)_G.AutoStunDeer=d if not d then return end task.spawn(function()local h=game:GetService"ReplicatedStorage"local n,j=h.RemoteEvents:WaitForChild"MonsterHitByTorch",workspace:WaitForChild"Characters"while _G.AutoStunDeer do task.wait(0.1)local m=j:FindFirstChild"Deer"if m then local o={[1]=m}pcall(function()n:InvokeServer(unpack(o))end)end end end)end,
+	})
+
+	v14:Toggle({
+		Title = "Auto Stun Owl",
+		Default = false,
+		Callback = function(d)_G.AutoStunOwl=d if not d then return end task.spawn(function()local h=game:GetService"ReplicatedStorage"local n,j=h.RemoteEvents:WaitForChild"MonsterHitByTorch",workspace:WaitForChild"Characters"while _G.AutoStunOwl do task.wait(0.1)local m=j:FindFirstChild"Owl"if m then local o={[1]=m}pcall(function()n:InvokeServer(unpack(o))end)end end end)end,
+	})
+
+	v14:Toggle({
+		Title = "Auto Stun Ram",
+		Default = false,
+		Callback = function(d)_G.AutoStunRam=d if not d then return end task.spawn(function()local g=game:GetService"ReplicatedStorage"local j=g:WaitForChild"RemoteEvents"local s,l=j:WaitForChild"MonsterHitByTorch",workspace:WaitForChild"Characters"while _G.AutoStunRam do task.wait(0.1)local r for aY,o in ipairs(l:GetChildren())do if o.Name=="Ram"then r=o break end end if r then local t={r}pcall(function()s:InvokeServer(unpack(t))end)end end end)end,
+	})
+
+	v14:Toggle({
+		Title = "Auto Stun Cat",
+		Default = false,
+		Callback = function(d)_G.AutoStunCat=d if not d then return end task.spawn(function()local h=game:GetService"ReplicatedStorage"local n,j=h.RemoteEvents:WaitForChild"MonsterHitByTorch",workspace:WaitForChild"Characters"while _G.AutoStunCat do task.wait(0.1)local m=j:FindFirstChild"Cat"if m then local o={m}pcall(function()n:InvokeServer(unpack(o))end)end end end)end,
+	})
+
+	do
+		local flag4 = false
+		local flag5 = flag4
+
+		local tbl3 = {
+			NPCProjectileDamagePlayer = true,
+			ClientTriggerNPCAttack = true,
+			CheckLightningDamage = true,
+			JungleSpikeTrapDamage = true,
+			TriggerArrowTrap = true,
+			HitByBatScream = true,
+			DamagePlayer = true,
+		}
+
+		local function fn12(arg)
+			if tbl3[arg] then
+				return true
+			end
+			local v = string.lower(arg)
+			if v:find("lightningdamage", 1, true) or v:find("spiketrapdamage", 1, true) or v:find("arrowtrap", 1, true) or v:find("batscream", 1, true) or v:find("projectileplayer", 1, true) or v:find("damageplayer", 1, true) or v:find("npcdamage", 1, true) or v:find("triggerattack", 1, true) then
+				return true
+			end
+			return false
+		end
+
+		local function fn13()
+			if flag5 then
+				return
+			end
+			flag5 = true
+
+			if typeof(hookfunction) == "function" then
+				local v = pcall
+
+				v(function()
+					local v15 = nil
+
+					v15 = hookfunction(Instance.new("RemoteEvent").FireServer, function(arg, ...)
+						if flag4 and arg and fn12(tostring(arg.Name)) then
+							return
+						end
+						return v15(arg, ...)
+					end)
+				end)
+
+				v(function()
+					local v15 = nil
+
+					v15 = hookfunction(Instance.new("RemoteFunction").InvokeServer, function(arg, ...)
+						if flag4 and arg and fn12(tostring(arg.Name)) then
+							return
+						end
+						return v15(arg, ...)
+					end)
+				end)
+			end
+
+			if typeof(hookmetamethod) == "function" and typeof(getnamecallmethod) == "function" then
+				local v = nil
+
+				v = hookmetamethod(game, "__namecall", function(arg, ...)
+					local v15 = getnamecallmethod()
+
+					if (v15 == "FireServer" or v15 == "InvokeServer") and flag4 then
+						local str2 = tostring(arg.Name)
+						if fn12(str2) then
+							return
+						end
+					end
+
+					return v(arg, ...)
+				end)
+			elseif typeof(hookfunction) == "function" and typeof(getrawmetatable) == "function" and typeof(getnamecallmethod) == "function" then
+				local v = getrawmetatable(game)
+
+				if v and v.__namecall then
+					local v15 = nil
+
+					v15 = hookfunction(v.__namecall, function(arg, ...)
+						local v16 = getnamecallmethod()
+
+						if (v16 == "FireServer" or v16 == "InvokeServer") and flag4 then
+							local str2 = tostring(arg.Name)
+							if fn12(str2) then
+								return
+							end
+						end
+
+						return v15(arg, ...)
+					end)
+				end
+			end
+		end
+
+		RunService.Heartbeat:Wait()
+		v6:Space()
+
+		local v = v6:Section({
+			Title = "Survival",
+			ConfigFlagKey = "Godmode",
+			Icon = "shield",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v:Button({
+			Title = "Godmode",
+			Callback = function() v2 :Dialog{Title="Survival",Content="Godmode was patched, please use anti hit (you can still get damaged by hunger)",Icon="shield-alert",Buttons={{Title="OK",Icon="check",Variant="Primary",Callback=function()end}}}end,
+		})
+
+		v:Toggle({
+			Title = "Anti Hit",
+			Default = false,
+			Callback = function(d) flag4 =d if d then  fn13 ()end end,
+		})
+	end
+
+	RunService.Heartbeat:Wait()
+	v6:Space()
+	local v15
+
+	v15 = v6:Section({
+		Title = "General Automation",
+		ConfigFlagKey = "Auto",
+		Icon = "bot",
+		Box = true,
+		BoxBorder = true,
+		Opened = true,
+	})
+
+	v15:Dropdown({
+		Title = "Select Auto",
+		Values = {
+			"Collect Coins",
+			"Collect Flowers",
+			"Plants Seed Box",
+			"Collect Ammo",
+			"Collect Diamond",
+			"Plants Tree",
+			"Auto Day",
+		},
+		Value = { "" },
+		Multi = true,
+		Callback = function(c)_G.TypeAuto=c end,
+	})
+
+	local ReplicatedStorage2
+	ReplicatedStorage2 = game:GetService("ReplicatedStorage")
+	local tbl3
+
+	do
+		local items2 = workspace:FindFirstChild("Items")
+		local requestConsumeItem = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestConsumeItem")
+
+		tbl3 = {
+			["Collect Coins"] = function(arg)
+				if arg.Name == "Coin Stack" then
+					local requestCollectCoints = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestCollectCoints")
+
+					if requestCollectCoints then
+						pcall(function()
+							requestCollectCoints:InvokeServer(arg)
+						end)
+					end
+				end
+			end,
+			["Plants Seed Box"] = function(arg)
+				if arg.Name == "Seed Box" then
+					local requestPlantSeeds = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestPlantSeeds")
+
+					if requestPlantSeeds then
+						pcall(function()
+							requestPlantSeeds:InvokeServer(arg)
+						end)
+					end
+				end
+			end,
+			["Plants Tree"] = function(arg)
+				if arg.Name == "Sapling" and arg:FindFirstChild("HitBox") then
+					local requestPlantItem = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestPlantItem")
+
+					if requestPlantItem then
+						pcall(function()
+							requestPlantItem:InvokeServer(arg, arg.HitBox.Position)
+						end)
+					end
+				end
+			end,
+			["Collect Ammo"] = function(arg)
+				if requestConsumeItem and items2 and arg:IsDescendantOf(items2) and arg.Name:find("Ammo") then
+					pcall(function()
+						requestConsumeItem:InvokeServer(arg)
+					end)
+				end
+			end,
+			["Collect Diamond"] = function(arg)
+				local requestTakeDiamonds = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestTakeDiamonds")
+
+				if requestTakeDiamonds and arg.Name == "Diamond" then
+					pcall(function()
+						requestTakeDiamonds:FireServer(arg)
+					end)
+				end
+			end,
+		}
+	end
+
+	local ReplicatedStorage3, items2
+
+	do
+		local CollectionService = game:GetService("CollectionService")
+		local requestPickFlower = ReplicatedStorage2:FindFirstChild("RemoteEvents") and ReplicatedStorage2.RemoteEvents:FindFirstChild("RequestPickFlower")
+		local obj = setmetatable({}, { __mode = "k" })
+		local obj2 = setmetatable({}, { __mode = "k" })
+
+		local function fn12(arg)
+			if arg:IsA("Model") then
+				return arg:GetPivot().Position
+			end
+
+			if arg:IsA("BasePart") then
+				return arg.Position
+			end
+			local basePart = arg:FindFirstChildWhichIsA("BasePart", true)
+			return basePart and basePart.Position or nil
+		end
+
+		local function fn13()
+			if not requestPickFlower or not requestPickFlower:IsA("RemoteFunction") then
+				return
+			end
+			local character = localPlayer.Character
+			local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+			if not humanoidRootPart then
+				return
+			end
+			local n = 40
+			local now = os.clock()
+			local v = nil
+
+			for _, v16 in ipairs(CollectionService:GetTagged("Flower")) do
+				local flag4 = v16.Name == "Flower" and v16:IsDescendantOf(workspace) and not obj[v16]
+
+				if flag4 then
+					flag4 = (obj2[v16] or 0) <= now
+				end
+
+				if flag4 then
+					local ok, result = pcall(fn12, v16)
+
+					if ok and result then
+						local magnitude = (result - humanoidRootPart.Position).Magnitude
+
+						if magnitude <= n then
+							v = v16
+							n = magnitude
+						end
+					end
+				end
+			end
+
+			if not v then
+				return
+			end
+
+			local ok, result = pcall(function()
+				return requestPickFlower:InvokeServer(v)
+			end)
+
+			if ok and type(result) == "table" and result.Success == true then
+				obj[v] = true
+			else
+				obj2[v] = os.clock() + 3
+			end
+		end
+
+		local VirtualInputManager = game:GetService("VirtualInputManager")
+		game:GetService("GuiService")
+		local playerGui = localPlayer:WaitForChild("PlayerGui")
+		local remoteEvents2 = ReplicatedStorage:WaitForChild("RemoteEvents")
+		local craftItem = remoteEvents2:FindFirstChild("CraftItem")
+		local requestStartDraggingItem = remoteEvents2:FindFirstChild("RequestStartDraggingItem")
+		local stopDraggingItem = remoteEvents2:FindFirstChild("StopDraggingItem")
+		local requestBagStoreItem = remoteEvents2:FindFirstChild("RequestBagStoreItem")
+		local equipItemHandle = remoteEvents2:FindFirstChild("EquipItemHandle")
+		local v16 = Enum
+
+		local tbl4 = {
+			"Old Bed",
+			"Crafting Bench 2",
+			"Regular Bed",
+			"Crafting Bench 3",
+			"Good Bed",
+			"Crafting Bench 4",
+			"Giant Bed",
+		}
+
+		local tbl5 = { Coal = true, ["Fuel Canister"] = true, ["Oil Barrel"] = true, Biofuel = true }
+
+		local tbl6 = {
+			["Broken Fan"] = true,
+			["Sheet Metal"] = true,
+			Bolt = true,
+			["Metal Chair"] = true,
+			["Broken Microwave"] = true,
+			["Old Car Engine"] = true,
+			["Old Radio"] = true,
+			WashingMachine = true,
+			["Cultist Gem"] = true,
+			Tyre = true,
+			["Gem of the Forest Fragment"] = true,
+			["UFO Junk"] = true,
+			["UFO Component"] = true,
+			Chair = true,
+		}
+
+		local function fn14()return typeof(sethiddenproperty)=="function"end
+		local function fn15()return typeof(fireproximityprompt)=="function"end
+		local function fn16()return typeof( VirtualInputManager )=="Instance"end
+		local function fn17()local d= localPlayer .Character or  localPlayer .CharacterAdded:Wait()return d and d:WaitForChild("HumanoidRootPart",0b101)end
+		local function fn18()return Vector3.new(0,0b10011,0)end
+		local function fn19()local e= Workspace :FindFirstChild"Map"local h=e and e:FindFirstChild"Campground"local q=h and h:FindFirstChild"CraftingBench"if not q then return nil end local v=q:IsA"Model"and q:GetPivot()or(q:IsA"BasePart"and q.CFrame)if not v then local t=q:FindFirstChildWhichIsA"BasePart"v=t and t.CFrame end return v and(v.Position+Vector3.new(0,0b1100,0))or nil end
+		local function fn20()local e= Workspace :FindFirstChild"Map"local h=e and e:FindFirstChild"Campground"local q=h and h:FindFirstChild"Scrapper"if not q then return nil end local v=q:IsA"Model"and q:GetPivot()or(q:IsA"BasePart"and q.CFrame)if not v then local t=q:FindFirstChildWhichIsA"BasePart"v=t and t.CFrame end return v and(v.Position+Vector3.new(0,0b101,0))or nil end
+		local function fn21()local e= Workspace :FindFirstChild"Map"local h=e and e:FindFirstChild"Campground"local o=h and h:FindFirstChild"CraftingBench"if not o then return nil end if o:IsA"Model"then return o:GetPivot()end if o:IsA"BasePart"then return o.CFrame end local q=o:FindFirstChildWhichIsA"BasePart"return q and q.CFrame or nil end
+
+		_G.AutoDayMoveItem = function(arg, arg2)
+			if not _G.AutoStart then
+				return
+			end
+
+			if not arg or not arg:IsDescendantOf(Workspace) then
+				return
+			end
+			local primaryPart = arg:IsA("Model") and (arg.PrimaryPart or arg:FindFirstChildWhichIsA("BasePart") or arg:FindFirstChild("Handle")) or arg
+			if not primaryPart or not primaryPart:IsA("BasePart") then
+				return
+			end
+
+			if arg:IsA("Model") and not arg.PrimaryPart then
+				pcall(function()
+					arg.PrimaryPart = primaryPart
+				end)
+			end
+
+			if not fn14() then
+				return
+			end
+
+			pcall(function()
+				if not arg:IsDescendantOf(Workspace) then
+					return
+				end
+				sethiddenproperty(primaryPart, "NetworkOwnershipRule", Enum.NetworkOwnership.Manual)
+				requestStartDraggingItem:FireServer(arg)
+
+				if arg:IsA("Model") then
+					arg:SetPrimaryPartCFrame(CFrame.new(arg2))
+				else
+					primaryPart.CFrame = CFrame.new(arg2)
+				end
+
+				if not arg:IsDescendantOf(Workspace) then
+					pcall(function()
+						sethiddenproperty(primaryPart, "NetworkOwnershipRule", Enum.NetworkOwnership.Automatic)
+					end)
+
+					return
+				end
+
+				stopDraggingItem:FireServer(arg)
+				task.wait(0.2)
+
+				pcall(function()
+					sethiddenproperty(primaryPart, "NetworkOwnershipRule", Enum.NetworkOwnership.Automatic)
+				end)
+			end)
+		end
+
+		local function fn22(arg)
+			if not _G.AutoStart then
+				return arg.Position
+			end
+			local position = arg.Position
+			local n = 1400
+			local n3 = 0
+			local v = n3
+			local n4 = 45
+			local n5 = 572.95779513082323
+			local v17 = _G
+			v17.AutoDayStatus = "Expanding map..."
+			v17.AutoDayExpanding = true
+
+			task.spawn(function()
+				while _G.AutoDayExpanding and _G.AutoStart do
+					local v18 = fn18()
+					local v19 = fn20()
+					local items3 = Workspace:FindFirstChild("Items")
+
+					if items3 then
+						for _, child in ipairs(items3:GetChildren()) do
+							if not (not _G.AutoDayExpanding or not _G.AutoStart) then
+								if child.Name == "Log" or child.Name == "Coal" then
+									_G.AutoDayMoveItem(child, v18)
+									task.wait(0.03)
+									continue
+								elseif child.Name == "Cultist Gem" and v19 then
+									local primaryPart = child:IsA("Model") and (child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")) or child
+
+									if primaryPart and primaryPart:IsA("BasePart") and child:IsDescendantOf(Workspace) then
+										arg.CFrame = primaryPart.CFrame + Vector3.new(0, 5, 0)
+										task.wait(1)
+
+										if _G.AutoStart then
+											if child:IsDescendantOf(Workspace) then
+												_G.AutoDayMoveItem(child, v19)
+											end
+
+											task.wait(0.5)
+											continue
+										end
+									else
+										continue
+									end
+								else
+									if (tbl6[child.Name] or tbl5[child.Name]) and v19 then
+										_G.AutoDayMoveItem(child, v19)
+										task.wait(0.03)
+									end
+
+									continue
+								end
+							end
+
+							break
+						end
+					end
+
+					task.wait(0.75)
+				end
+			end)
+
+			while v <= n do
+				if _G.AutoStart then
+					arg.CFrame = CFrame.new(position.X + v * math.cos(n3), 85, position.Z + v * math.sin(n3))
+					n3 += n5
+					v += n4 / 2 * math.pi * n5
+					task.wait(0.05)
+					continue
+				end
+
+				break
+			end
+
+			local v18 = _G
+			v18.AutoDayExpanding = false
+			v18.AutoDayStatus = "Map expand done"
+			return position
+		end
+
+		local function fn23(arg, arg2, arg3)
+			if not _G.AutoStart then
+				return
+			end
+			local n = arg3 or 3
+			local now = tick()
+
+			while tick() - now < n do
+				if not _G.AutoStart then
+					return
+				end
+
+				if (arg.Position - arg2).Magnitude > 1 then
+					arg.CFrame = CFrame.new(arg2)
+				end
+
+				task.wait(0.1)
+			end
+
+			if not _G.AutoStart then
+				return
+			end
+
+			if (arg.Position - arg2).Magnitude > 1 then
+				arg.CFrame = CFrame.new(arg2)
+			end
+		end
+
+		local function fn24()
+			if not _G.AutoStart then
+				return
+			end
+
+			if not fn15() then
+				return
+			end
+			_G.AutoDayStatus = "Opening chests..."
+			local items3 = Workspace:FindFirstChild("Items")
+			if not items3 then
+				return
+			end
+			local tbl7 = {}
+
+			for _, child in pairs(items3:GetChildren()) do
+				if not _G.AutoStart then
+					return
+				end
+
+				if string.find(child.Name, "Chest") and child.Name ~= "Stronghold Diamond Chest" then
+					for _, descendant in pairs(child:GetDescendants()) do
+						if descendant:IsA("ProximityPrompt") then
+							table.insert(tbl7, descendant)
+						end
+					end
+				end
+			end
+
+			for _, v in ipairs(tbl7) do
+				if not _G.AutoStart then
+					return
+				end
+
+				if v and v:IsA("ProximityPrompt") and v.Enabled then
+					pcall(function()
+						v.HoldDuration = 0
+						fireproximityprompt(v, 1)
+					end)
+
+					task.wait()
+				end
+			end
+		end
+
+		local function fn25()
+			if not _G.AutoStart then
+				return
+			end
+			_G.AutoDayStatus = "Pulling items..."
+			local items3 = Workspace:FindFirstChild("Items")
+			if not items3 then
+				return
+			end
+			local v = fn18()
+			local v17 = fn19()
+			fn20()
+
+			for _, child in ipairs(items3:GetChildren()) do
+				if _G.AutoStart then
+					if tbl5[child.Name] then
+						_G.AutoDayMoveItem(child, v)
+					elseif child.Name == "Log" then
+						if v17 then
+							_G.AutoDayMoveItem(child, v17)
+						end
+					elseif tbl6[child.Name] then
+						if v17 then
+							_G.AutoDayMoveItem(child, v17)
+						end
+					end
+
+					task.wait(0.03)
+					continue
+				end
+
+				break
+			end
+		end
+
+		local function fn26()
+			if not _G.AutoStart then
+				return
+			end
+			_G.AutoDayStatus = "Collecting children..."
+			local v = fn17()
+			if not v then
+				return
+			end
+			local inventory = localPlayer:FindFirstChild("Inventory")
+			if not inventory then
+				return
+			end
+			local v17 = nil
+			local v18, v19, v20 = ipairs(inventory:GetChildren())
+			local v21, v22 = v18(v19, v20)
+
+			if v21 ~= nil then
+				v17 = v22
+			end
+
+			if not v17 then
+				return
+			end
+			local tbl7 = {}
+
+			for _, child in ipairs(Workspace.Characters:GetChildren()) do
+				if not _G.AutoStart then
+					return
+				end
+
+				if child:IsA("Model") and child:GetAttribute("Lost") == true and child.PrimaryPart then
+					table.insert(tbl7, { Model = child, CFrame = child.PrimaryPart.CFrame })
+				end
+			end
+
+			local v23 = fn21()
+
+			for i, v24 in ipairs(tbl7) do
+				if not _G.AutoStart then
+					break
+				else
+					_G.AutoDayStatus = "Collecting child " .. i .. "/" .. #tbl7 .. "..."
+
+					pcall(function()
+						v.CFrame = v24.CFrame + Vector3.new(0, 3, 0)
+					end)
+
+					task.wait(0.8)
+
+					if not _G.AutoStart then
+						break
+					else
+						pcall(function()
+							requestBagStoreItem:InvokeServer(v17, v24.Model)
+						end)
+
+						task.wait(1.2)
+
+						if not _G.AutoStart then
+							break
+						else
+							if v23 and v then
+								v.CFrame = v23 + Vector3.new(0, 12, 0)
+							end
+
+							task.wait(1.5)
+						end
+					end
+				end
+			end
+		end
+
+		local function fn27()
+			local interface = playerGui:FindFirstChild("Interface")
+			local craftingTable = interface and interface:FindFirstChild("CraftingTable")
+			local materials = craftingTable and craftingTable:FindFirstChild("Materials")
+			local gemAmount = materials and materials:FindFirstChild("GemAmount")
+			return tonumber(gemAmount and gemAmount.Text) or 0
+		end
+
+		local function fn28()
+			if not _G.AutoStart then
+				return
+			end
+
+			if not craftItem then
+				_G.AutoDayStatus = "CraftItem remote not found"
+				return
+			end
+			local v = fn27()
+			local flag4 = v >= 3
+
+			if not flag4 then
+				_G.AutoDayStatus = "Low gems (" .. v .. "/3) — skipping Bench 4 + Giant Bed"
+				fn3("Auto Day", "Only " .. v .. "/3 gems — Crafting Bench 4 and Giant Bed will be skipped.", "alert-triangle", 8)
+
+				pcall(function()
+					v2:AddDialog("AutoDayGemWarning", {
+						Title = "Gem shortage",
+						Description = "You only have " .. v .. " / 3 Gem of the Forest fragments.\nCrafting Bench 4 and Giant Bed will be skipped. Beds will NOT be auto-placed.",
+						AutoDismiss = true,
+						OutsideClickDismiss = true,
+						FooterButtons = { OK = { Title = "Got it", Variant = "Primary", Order = 1, Callback = function()end } },
+					})
+				end)
+			end
+
+			for _, v17 in ipairs(tbl4) do
+				if not _G.AutoStart then
+					break
+				elseif not flag4 and (v17 == "Crafting Bench 4" or v17 == "Giant Bed") then
+					_G.AutoDayStatus = "Skipping " .. v17 .. " (not enough gems)"
+					task.wait(0.2)
+				else
+					_G.AutoDayStatus = "Crafting: " .. v17
+
+					if not pcall(function()
+						craftItem:InvokeServer(v17)
+					end) then
+						_G.AutoDayStatus = "Failed to craft: " .. v17
+						break
+					else
+						task.wait(1)
+					end
+				end
+			end
+
+			if _G.AutoStart then
+				_G.AutoDayStatus = "Crafting sequence done"
+			end
+		end
+
+		local tbl7 = { "Strong Axe", "Poison Spear", "Spear", "Good Axe" }
+		local requestHotbarItem = remoteEvents2:FindFirstChild("RequestHotbarItem")
+
+		local function fn29()
+			if not _G.AutoStart then
+				return
+			end
+
+			if not fn15() then
+				return
+			end
+			_G.AutoDayStatus = "Picking up weapon..."
+			local v = fn17()
+			if not v then
+				return
+			end
+			local items3 = Workspace:FindFirstChild("Items")
+			if not items3 then
+				return
+			end
+
+			for _, v17 in ipairs(tbl7) do
+				if not _G.AutoStart then
+					return
+				end
+
+				for _, child in ipairs(items3:GetChildren()) do
+					if not _G.AutoStart then
+						return
+					end
+
+					if child.Name == v17 and child:IsDescendantOf(Workspace) then
+						local primaryPart = child:IsA("Model") and (child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart") or child:FindFirstChild("Handle")) or child
+
+						if primaryPart then
+							local cFrame = v.CFrame
+
+							pcall(function()
+								v.CFrame = primaryPart.CFrame + Vector3.new(0, 5, 0)
+							end)
+
+							task.wait(0.5)
+							if not _G.AutoStart then
+								return
+							end
+
+							if child:IsDescendantOf(Workspace) then
+								task.wait(0.5)
+								if not _G.AutoStart then
+									return
+								end
+								local v18 = nil
+
+								for _, descendant in ipairs(child:GetDescendants()) do
+									if descendant:IsA("ProximityPrompt") then
+										v18 = descendant
+										break
+									end
+								end
+
+								if v18 then
+									pcall(function()
+										v18.HoldDuration = 0
+										fireproximityprompt(v18, 1)
+									end)
+								elseif requestHotbarItem then
+									pcall(function()
+										requestHotbarItem:InvokeServer(child)
+									end)
+								end
+
+								task.wait(1)
+							end
+
+							if not _G.AutoStart then
+								return
+							end
+
+							pcall(function()
+								v.CFrame = cFrame
+							end)
+
+							local inventory = localPlayer:FindFirstChild("Inventory")
+
+							if inventory and inventory:FindFirstChild(v17) then
+								if equipItemHandle then
+									pcall(function()
+										equipItemHandle:FireServer("FireAllClients", inventory[v17])
+									end)
+								end
+
+								return
+							end
+						end
+					end
+				end
+			end
+		end
+
+		local function fn30()
+			_G.AutoStart = false
+
+			pcall(function()
+				if Library and Library.Toggles and Library.Toggles["Auto Day"] then
+					Library.Toggles["Auto Day"]:SetValue(false)
+				elseif _G._AutoDayToggleRef and _G._AutoDayToggleRef.SetValue then
+					_G._AutoDayToggleRef:SetValue(false)
+				end
+			end)
+		end
+
+		local v = _G
+
+		v.AutoDayRun = function()
+			local v17 = fn17()
+			if not v17 then
+				_G.AutoDayStatus = "No character"
+				return
+			end
+			_G.AutoDayStatus = "Starting Auto Day..."
+			local v18 = fn22(v17)
+			if not _G.AutoStart then
+				return
+			end
+			fn23(v17, v18, 3)
+			if not _G.AutoStart then
+				return
+			end
+			fn24()
+			if not _G.AutoStart then
+				return
+			end
+			fn29()
+			if not _G.AutoStart then
+				return
+			end
+			fn26()
+			if not _G.AutoStart then
+				return
+			end
+			_G.AutoDayStatus = "Final sweep + crafting..."
+			local flag4 = false
+			local flag5 = flag4
+
+			task.spawn(function()
+				fn28()
+				flag4 = true
+			end)
+
+			task.spawn(function()
+				fn25()
+				flag5 = true
+			end)
+
+			while not (flag4 and flag5) do
+				if not _G.AutoStart then
+					return
+				end
+				task.wait(0.3)
+			end
+
+			if not _G.AutoStart then
+				return
+			end
+			_G.AutoDayStatus = "Auto Day complete!"
+			fn3("Auto Day", "Sequence complete! Auto Day has been disabled.", "check", 8)
+			task.wait(0.5)
+			fn30()
+		end
+
+		v.AutoToggleRef = v15:Toggle({
+			Title = "Auto",
+			Default = false,
+			Callback = function(e)_G.AutoStart=e _G.AutoDayStatus=""_G.AutoFlowerWorkerSerial=(_G.AutoFlowerWorkerSerial or 0)+1 local f=_G.AutoFlowerWorkerSerial if not e then return end task.spawn(function()while _G.AutoStart and _G.AutoFlowerWorkerSerial==f do local j=false for k,h in pairs(_G.TypeAuto or{})do if h=="Collect Flowers"then j=true break end end if j then  fn13 ()task.wait(0.12)else task.wait(0.5)end end end)task.spawn(function()while _G.AutoStart do if _G.TypeAuto and#_G.TypeAuto>0 then local n=false for k,l in pairs(_G.TypeAuto)do if l=="Auto Day"then n=true break end end if n then if _G.AutoDayRun then _G.AutoDayRun()end else local u={["Collect Coins"]="Coin Stack",["Plants Seed Box"]="Seed Box",["Plants Tree"]="Sapling",["Collect Diamond"]="Diamond"}for k,C in pairs(_G.TypeAuto)do if C=="Collect Flowers"then continue end local E= tbl3 [C]if not E then continue end local y=u[C]if y then local B= items :FindFirstChild(y)if B then task.spawn(function()if _G.AutoStart then E(B)end end)end elseif C=="Collect Ammo"then for ba,F in ipairs( items :GetChildren())do if F.Name:find"Ammo"then task.spawn(function()if _G.AutoStart then E(F)end end)end end end end end end task.wait(1.5)end end)end,
+		})
+
+		v15:Toggle({
+			Title = "Auto Revive Team(bandage)",
+			Default = false,
+			Callback = function(d)getgenv().AutoRevive=d if not d then return end local h,m=game:GetService"Players".LocalPlayer,workspace:WaitForChild("Characters",9000000000)task.spawn(function()while getgenv().AutoRevive do task.wait(1)local k=h:FindFirstChild"Inventory"if not k then continue end local l=k:FindFirstChild"Bandage"if not l then continue end for k2,q in pairs(m:GetChildren())do if string.find(q.Name,"Body")and q:FindFirstChild"HumanoidRootPart"then local t=q.HumanoidRootPart:FindFirstChild"ProximityAttachment"if t and t:FindFirstChild"ProximityInteraction"then fireproximityprompt(t.ProximityInteraction)task.wait(0.5)end end end end end)end,
+		})
+
+		v15:Space()
+
+		v15:Toggle({
+			Title = "Auto Grab Children",
+			Default = false,
+			Callback = function(e)_G.AutoGrabChildren=e getgenv().__FN99GrabChildrenRunId=(getgenv().__FN99GrabChildrenRunId or 0)+1 local sc=getgenv().__FN99GrabChildrenRunId if not e then return end task.spawn(function()local n,Y=game:GetService"ReplicatedStorage",game:GetService"CollectionService"local Ic,zc,Pc,Kb,ya=n:WaitForChild"TempStorage",n:WaitForChild"RemoteEvents":WaitForChild"RequestBagStoreItem",setmetatable({},{__mode="k"}),{}local function oa()local t= localPlayer :FindFirstChild"Inventory"if not t then return nil end local Q,P=-1 for bf,M in ipairs(t:GetChildren())do if M:IsA"Model"and(M:HasTag"ItemBag"or M:GetAttribute"ToolName"=="Item Bag")then local H,C=tonumber(M:GetAttribute"Capacity")or 0, localPlayer :FindFirstChild"ItemBag"local F=C and#C:GetChildren()or 0 local I=math.max(tonumber(M:GetAttribute"NumberItems")or 0,F)local O=H-I if O>Q then P=M Q=O end end end return P,Q end local function Ba(_a)return _a:IsA"Model"and _a.Parent== Workspace :FindFirstChild"Characters"and _a:GetAttribute"CanBeBagged"==true and(_a:GetAttribute"Lost"==true or _a:GetAttribute"NPCType"=="Lost Child"or Y:HasTag(_a,"ChildNPC"))end local function Ga(fa)return fa.PrimaryPart or fa:FindFirstChild"HumanoidRootPart"or fa:FindFirstChild"Head"or fa:FindFirstChildWhichIsA"BasePart"end while _G.AutoGrabChildren and getgenv().__FN99GrabChildrenRunId==sc do local na= localPlayer .Character local Mc,gb,Sc,ua=na and na:FindFirstChild"HumanoidRootPart", Workspace :FindFirstChild"Characters",oa()if not Mc or not gb then task.wait(0.5)continue end if not Sc then if ya~="bag"then ya="bag" fn3 ("Auto Grab Children","No item bag found in inventory.","triangle-alert",0b100)end task.wait(1)continue elseif ua<=0 then if ya~="full"then ya="full" fn3 ("Auto Grab Children",Sc.Name.." is full.","triangle-alert",0b100)end task.wait(1)continue end ya=nil local Va={}for bk,La in ipairs(gb:GetChildren())do if Ba(La)and not Pc[La]then local Na=Ga(La)if Na and Na:IsA"BasePart"then table.insert(Va,{Model=La,Part=Na,Distance=(Na.Position-Mc.Position).Magnitude})end end end table.sort(Va,function(Sa,Ta)return Sa.Distance<Ta.Distance end)local rc=Va[1]if not rc then local yb,ab={}, localPlayer :FindFirstChild"ItemBag"if ab then for bn,cb in ipairs(ab:GetChildren())do local fb=cb:GetAttribute"KidId"if fb then yb[fb]=true end end end for bn,ib in ipairs(gb:GetChildren())do local lb=ib:GetAttribute"KidId"if lb then yb[lb]=true end end local qb,Fb,Tb= Workspace :FindFirstChild"Map"and  Workspace .Map:FindFirstChild"Landmarks",(math.huge)if qb then for bq,Eb in ipairs(qb:GetChildren())do local zb=Eb:GetAttribute"KidId"local Gb=zb and(Kb[zb]or 0)or math.huge if zb and not yb[zb]and os.clock()-Gb>=1.5 and Gb<Fb then Tb=Eb Fb=Gb end end end if Tb then local Lb=Tb:GetAttribute"KidId"Kb[Lb]=os.clock()local dc,fc,hc,Yb=Mc.CFrame,Mc.AssemblyLinearVelocity,Mc.AssemblyAngularVelocity,Tb:GetPivot().Position pcall(function() localPlayer :RequestStreamAroundAsync(Yb,0b11)end)if _G.AutoGrabChildren and getgenv().__FN99GrabChildrenRunId==sc and Mc.Parent then Mc.CFrame=CFrame.new(Yb+Vector3.new(0,0b101,0))Mc.AssemblyLinearVelocity=Vector3.zero Mc.AssemblyAngularVelocity=Vector3.zero task.wait(0.2)if Mc.Parent then Mc.CFrame=dc Mc.AssemblyLinearVelocity=fc Mc.AssemblyAngularVelocity=hc end end task.wait(0.2)else task.wait(0.5)end continue end local Rc,Nc=rc.Model,Mc.CFrame local Kc,Tc=Rc.Parent,false local Fc=pcall(function()Mc.CFrame=rc.Part.CFrame+Vector3.new(0,0b11,0)task.wait(0.45)if not _G.AutoGrabChildren or getgenv().__FN99GrabChildrenRunId~=sc or not Rc:IsDescendantOf( Workspace )then return end if Rc.PrimaryPart then Rc.PrimaryPart.AssemblyLinearVelocity=Vector3.zero end Rc.Parent=Ic local Ec=zc:InvokeServer(Sc,Rc)Tc=type(Ec)=="table"and Ec.Success==true end)if(not Fc or not Tc)and Rc.Parent==Ic then Rc.Parent=Kc end if Mc.Parent then Mc.CFrame=Nc end if Tc then Pc[Rc]=true  fn3 ("Grabbed Lost Child",Rc.Name.." \226\134\146 "..Sc.Name,"check",0b10)end task.wait(Tc and 0.35 or 0.8)end end)end,
+		})
+
+		v15:Space()
+		v6:Space()
+
+		local v17 = v6:Section({
+			Title = "Resource Processing",
+			ConfigFlagKey = "Auto",
+			Icon = "factory",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		ReplicatedStorage3 = game:GetService("ReplicatedStorage")
+		local remoteEvents3 = ReplicatedStorage3:WaitForChild("RemoteEvents")
+		items2 = workspace:WaitForChild("Items")
+
+		local function fn31(arg, arg2, arg3)
+			if not remoteEvents3 or not remoteEvents3:FindFirstChild("RequestStartDraggingItem") then
+				return
+			end
+			local tbl8 = {}
+
+			for _, v18 in ipairs(arg) do
+				tbl8[v18] = true
+			end
+
+			for _, child in ipairs(items2:GetChildren()) do
+				if child:IsA("Model") and tbl8[child.Name] then
+					local primaryPart = child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")
+					local particleEmitter = child:FindFirstChild("ParticleEmitter", true)
+
+					if primaryPart and (not particleEmitter or particleEmitter.Enabled == false) and arg3 then
+						pcall(function()
+							remoteEvents3.RequestStartDraggingItem:FireServer(child)
+						end)
+
+						child:SetPrimaryPartCFrame(arg2)
+						task.wait()
+					end
+				end
+			end
+		end
+
+		v.AutoFuelB = { "Log", "Coal", "Oil Barrel", "Fuel Canister", "Biofuel" }
+		v.AutoFuel = false
+
+		v17:Dropdown({
+			Title = "Choose Fuel",
+			Values = { "Log", "Coal", "Oil Barrel", "Fuel Canister", "Biofuel" },
+			Multi = true,
+			AllowNone = true,
+			Value = v.AutoFuelB,
+			Callback = function(c)_G.AutoFuelB=c end,
+		})
+
+		v17:Toggle({
+			Title = "Auto Fuel",
+			Default = false,
+			Callback = function(d)_G.AutoFuel=d if not d then return end task.spawn(function()while _G.AutoFuel do local i={}for i2,g in ipairs(_G.AutoFuelB)do i[g]=true end for i2,t in ipairs( items2 :GetChildren())do if t:IsA"Model"and i[t.Name]then local p,r=t.PrimaryPart or t:FindFirstChildWhichIsA"BasePart",t:FindFirstChild("ParticleEmitter",true)if p and(not r or r.Enabled==false)and _G.AutoFuel then pcall(function() remoteEvents3 .RequestStartDraggingItem:FireServer(t)end)t:SetPrimaryPartCFrame(CFrame.new(0,0b10010,0))task.wait()end end end task.wait(0.5)end end)end,
+		})
+
+		v17:Space()
+		v.AutoFood = false
+		local tbl8 = { "Steak", "Morsel" }
+
+		v17:Toggle({
+			Title = "Auto Cook",
+			Default = false,
+			Callback = function(d)_G.AutoFood=d if not d then return end task.spawn(function()while _G.AutoFood do  fn31 ( tbl8 ,CFrame.new(0,0x12,0),_G.AutoFood)task.wait(0.5)end end)end,
+		})
+
+		v17:Space()
+		v.AutoScrapperH = false
+
+		local tbl9 = {
+			"Log",
+			"Chair",
+			"Broken Fan",
+			"Sheet Metal",
+			"Bolt",
+			"Metal Chair",
+			"Broken Microwave",
+			"Old Car Engine",
+			"Old Radio",
+			"Washing Machine",
+			"Cultist Gem",
+			"Tyre",
+			"UFO Junk",
+			"UFO Component",
+		}
+
+		local autoScrapper = {}
+
+		for _, v18 in ipairs(tbl9) do
+			if v18 ~= "Log" then
+				table.insert(autoScrapper, v18)
+			end
+		end
+
+		_G.AutoScrapper = autoScrapper
+
+		v17:Dropdown({
+			Title = "Choose Scrapper",
+			Values = tbl9,
+			Multi = true,
+			AllowNone = true,
+			Value = autoScrapper,
+			Callback = function(c)_G.AutoScrapper=c end,
+		})
+
+		v17:Toggle({
+			Title = "Auto Scrapper",
+			Default = false,
+			Callback = function(d)_G.AutoScrapperH=d if not d then return end task.spawn(function()while _G.AutoScrapperH do local h=workspace.Map.Campground:FindFirstChild"Scrapper"local l=h and h:FindFirstChildWhichIsA"BasePart"local B,p=l and(l.CFrame*CFrame.new(0,0x12,0))or CFrame.new(),{}for be,n in ipairs(_G.AutoScrapper)do p[n]=true end for be,A in ipairs( items2 :GetChildren())do if A:IsA"Model"and p[A.Name]then local w,y=A.PrimaryPart or A:FindFirstChildWhichIsA"BasePart",A:FindFirstChild("ParticleEmitter",true)if w and(not y or y.Enabled==false)and _G.AutoScrapperH then pcall(function() remoteEvents3 .RequestStartDraggingItem:FireServer(A)end)A:SetPrimaryPartCFrame(B)task.wait()end end end task.wait(0.6)end end)end,
+		})
+
+		v17:Space()
+		local tbl10 = { "Cultist", "Crossbow Cultist", "Hologram Emitter" }
+
+		v17:Toggle({
+			Title = "Auto Sacrifice",
+			Default = false,
+			Callback = function(d)_G.AutoSacrifice=d if not d then return end task.spawn(function()local g= Workspace :WaitForChild"Map":WaitForChild"Landmarks":WaitForChild"Volcano"local i=g:WaitForChild"Functional"local k=i:WaitForChild"Ground"local l=k.CFrame+Vector3.new(0,0b10100,0)while _G.AutoSacrifice do  fn31 ( tbl10 ,l,_G.AutoSacrifice)task.wait(0.8)end end)end,
+		})
+	end
+
+	v6:Space()
+
+	local v16 = v6:Section({
+		Title = "Hunger",
+		ConfigFlagKey = "Auto",
+		Icon = "utensils",
+		Box = true,
+		BoxBorder = true,
+		Opened = true,
+	})
+
+	_G.TypeFoodToFill = "Carrot"
+
+	v16:Dropdown({
+		Title = "Select Food to Fill Hunger",
+		Values = { "Carrot", "Berry", "Cooked Morsel", "Cooked Steak" },
+		Value = "Carrot",
+		Callback = function(c)_G.TypeFoodToFill=c end,
+	})
+
+	hunger = 150
+
+	v16:Slider({
+		Title = "Hunger Threshold",
+		Step = 1,
+		Value = { Min = 1, Max = 200, Default = 100 },
+		Callback = function(c)hunger=tonumber(c)end,
+	})
+
+	_G.AutoEat = false
+
+	v16:Toggle({
+		Title = "Auto Eat",
+		Default = false,
+		Callback = function(d)_G.AutoEat=d if not d then return end task.spawn(function()local t,r,p= ReplicatedStorage3 .RemoteEvents.RequestConsumeItem, ReplicatedStorage3 .RemoteEvents.RequestStartDraggingItem, localPlayer .Character and  localPlayer .Character:FindFirstChild"HumanoidRootPart"local function A(v)if not p then return end local n=v.PrimaryPart or v:FindFirstChildWhichIsA"BasePart"if not n then return end v:PivotTo(p.CFrame+Vector3.new(0,0b11,0))repeat if not v:IsDescendantOf( Workspace )then break end pcall(function()r:FireServer(v)end)pcall(function()t:InvokeServer(v)end)task.wait(0.05)until not v:IsDescendantOf( Workspace )or( localPlayer :GetAttribute"Hunger"or 0)>=0xc8 end while _G.AutoEat do local x= localPlayer :GetAttribute"Hunger"or 0 if x<=tonumber(hunger)then for bg,B in ipairs( items2 :GetChildren())do if B.Name==_G.TypeFoodToFill and B:IsA"Model"then A(B)break end end end task.wait(0.3)end end)end,
+	})
+
+	v16:Space()
+
+	do
+		local v17 = v6:Section({
+			Title = "Minigames",
+			ConfigFlagKey = "Other",
+			Icon = "ellipsis",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v17:Space()
+
+		local function fn12(arg, arg2)
+			if type(getgc) ~= "function" then
+				return nil
+			end
+			local ok, result = pcall(getgc, true)
+			if not ok or type(result) ~= "table" then
+				return nil
+			end
+
+			for _, v in ipairs(result) do
+				if type(v) == "table" then
+					local value = rawget(v, "RealModel")
+					if typeof(value) == "Instance" and value:GetAttribute("ToolName") == arg and arg2(v) then
+						return v
+					end
+				end
+			end
+
+			return nil
+		end
+
+		v17:Toggle({
+			Title = "Instant Catch Fish",
+			Flag = "Main_Other_Toggle_100_Catch_fish",
+			Default = false,
+			Callback = function(h)_G.AutoCatchFishing=h local U=getgenv()if U.__FN99InstantFishingConnection then pcall(function()U.__FN99InstantFishingConnection:Disconnect()end)U.__FN99InstantFishingConnection=nil end if not h then return end local l= localPlayer :WaitForChild"PlayerGui":WaitForChild"Interface"local Y,z=l:WaitForChild"FishingCatchFrame",(U.__FN99InstantFishingRunId or 0)+1 U.__FN99InstantFishingRunId=z local function _a()task.spawn(function()local u=Y:FindFirstChild"TimingBar"local x=u and u:FindFirstChild"SuccessArea"if x then x.Size=UDim2.new(1,0,1,0)x.Position=UDim2.new(0,0,0,0)game:GetService"RunService".RenderStepped:Wait()end for bk=1,0b111100 do if not _G.AutoCatchFishing or U.__FN99InstantFishingRunId~=z or not Y.Visible then return end local T= fn12 ("Fishing Rod",function(G)return rawget(G,"State")=="Fishing"and type(rawget(G,"CatchGoal"))=="number"and type(rawget(G,"CatchProgress"))=="number"and rawget(G,"HookedItem")~=nil end)if T then T.CatchProgress=math.max(0,T.CatchGoal-1)T.AlreadyClickedThisPass=false local Q=getmetatable(T)local S=rawget(T,"Pull")or(type(Q)=="table"and rawget(Q,"Pull"))if type(S)=="function"then pcall(S,T)end return end task.wait()end end)end U.__FN99InstantFishingConnection=Y:GetPropertyChangedSignal"Visible":Connect(function()if Y.Visible and _G.AutoCatchFishing then _a()end end)if Y.Visible then _a()end end,
+		})
+
+		v17:Toggle({
+			Title = "Instant Taming Minigame",
+			Flag = "Main_Other_Toggle_100_Successful_Taming_Flute",
+			Default = false,
+			Callback = function(h)_G.AutoTamingFlute=h local A=getgenv()if A.TamingConnection then pcall(function()A.TamingConnection:Disconnect()end)A.TamingConnection=nil end if not h then return end local l= localPlayer :WaitForChild"PlayerGui":WaitForChild"Interface"local E,r=l:WaitForChild"TamingFluteFrame",(A.__FN99InstantTamingRunId or 0)+1 A.__FN99InstantTamingRunId=r local function F()task.spawn(function()for bi=1,0b111100 do if not _G.AutoTamingFlute or A.__FN99InstantTamingRunId~=r or not E.Visible then return end local z= fn12 ("Taming Flute",function(x)return rawget(x,"TamingMinigameActive")==true and rawget(x,"CurrentAnimalTaming")~=nil and type(rawget(x,"TamingTime"))=="number"end)if z then z.TamingTime=0b110010 return end task.wait()end end)end A.TamingConnection=E:GetPropertyChangedSignal"Visible":Connect(function()if E.Visible and _G.AutoTamingFlute then F()end end)if E.Visible then F()end end,
+		})
+
+		v17:Button({
+			Title = "Instant Complete 3 Minigame Maze",
+			Locked = false,
+			Callback = function()local f=game:GetService"ReplicatedStorage"local u,i=f:FindFirstChild"RemoteEvents"and f.RemoteEvents:FindFirstChild"CarnivalCompleteBasketballGallery",workspace:FindFirstChild"Map"and workspace.Map:FindFirstChild"Landmarks"local l=i and i:FindFirstChild"Halloween Carnival"local r=l and l:FindFirstChild"Games"if not u or not r then return end local p={"Basketball Hoop","Ring Toss","Shooting Gallery","Maze Entrance"}for bi,s in ipairs(p)do local v=r:FindFirstChild(s)if v then pcall(function()u:FireServer(v)end)task.wait(0.2)end end end,
+		})
+	end
+
+	RunService.Heartbeat:Wait()
+	v6:Space()
+
+	do
+		local v = v6:Section({
+			Title = "Chest Tools",
+			ConfigFlagKey = "Chest",
+			Icon = "lock",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		local tbl4 = {}
+		local tbl5 = {}
+		local v17 = nil
+		_G.AutoOpenAllChests = false
+
+		local function fn12(arg, arg2)
+			if #arg ~= #arg2 then
+				return true
+			end
+
+			for i = 1, #arg do
+				if arg[i] ~= arg2[i] then
+					return true
+				end
+			end
+
+			return false
+		end
+
+		local function fn13()
+			local items3 = workspace:FindFirstChild("Items")
+			if not items3 then
+				return
+			end
+			local tbl6 = {}
+			local tbl7 = {}
+			local tbl8 = {}
+			local children = items3:GetChildren()
+
+			for i, child in ipairs(children) do
+				if child:IsA("Model") and child.Name:find("Chest") then
+					for _, descendant in pairs(child:GetDescendants()) do
+						if descendant:IsA("ProximityPrompt") then
+							local name = child.Name
+							tbl8[name] = (tbl8[name] or 0) + 1
+							local str2 = name .. " (" .. tbl8[name] .. ")"
+							table.insert(tbl6, str2)
+							tbl7[str2] = child
+							break
+						end
+					end
+				end
+
+				if i % 40 == 0 then
+					task.wait()
+				end
+			end
+
+			table.sort(tbl6)
+
+			if fn12(tbl4, tbl6) then
+				tbl4 = tbl6
+				tbl5 = tbl7
+
+				if v17 then
+					v17:Refresh(tbl4)
+
+					if #tbl4 > 0 then
+						v17:Select(tbl4[1])
+					else
+						v17:Select("None")
+					end
+				end
+			end
+		end
+
+		task.spawn(function()
+			while v2 and not v2.Destroyed do
+				task.wait(20)
+				fn13()
+			end
+		end)
+
+		v17 = v:Dropdown({
+			Title = "Choose Chest To Teleport",
+			Values = tbl4,
+			Value = "None",
+			Multi = false,
+			AllowNone = true,
+			Callback = function(c)_G.ChestV=c end,
+		})
+
+		v:Button({ Title = "Reset Chest List", Callback = function() fn13 ()end })
+
+		v:Button({
+			Title = "Teleport To Chest",
+			Callback = function()local m=game.Players.LocalPlayer.Character if not m or not _G.ChestV then return end local f=m:FindFirstChild"HumanoidRootPart"if not f then return end local l= tbl5 [_G.ChestV]if l then local n=l.PrimaryPart and l.PrimaryPart.CFrame or l:GetPivot()m:PivotTo(n)end end,
+		})
+
+		v:Button({
+			Title = "Open All Chests",
+			Callback = function()local i={}for bj,e in pairs(workspace.Items:GetChildren())do if string.find(e.Name,"Chest")and e.Name~="Stronghold Diamond Chest"then for bl,h in pairs(e:GetDescendants())do if h:IsA"ProximityPrompt"then table.insert(i,h)end end end end for bj,n in ipairs(i)do if n and n:IsA"ProximityPrompt"and n.Enabled then pcall(function()n.HoldDuration=0 fireproximityprompt(n,1)if typeof(chestLooted)=="function"then chestLooted()end end)task.wait(0.05)end end end,
+		})
+
+		v:Toggle({
+			Title = "Auto Open All Chests",
+			Default = false,
+			Callback = function(c)_G.AutoOpenAllChests=c while _G.AutoOpenAllChests do for bj,f in pairs(workspace.Items:GetChildren())do if string.find(f.Name,"Chest")and f.Name~="Stronghold Diamond Chest"then for bl,j in pairs(f:GetDescendants())do if j:IsA"ProximityPrompt"and j.Enabled then pcall(function()j.HoldDuration=0 fireproximityprompt(j,1)if typeof(chestLooted)=="function"then chestLooted()end end)task.wait(0.05)end end end end task.wait(0b11)end end,
+		})
+	end
+
+	v6:Space()
+
+	getgenv().TypeSelect = {
+		Resources = {
+			"Log",
+			"Chair",
+			"Sapling",
+			"Diamond",
+			"Cultist",
+			"Crossbow Cultist",
+			"Alien",
+			"Hologram Emitter",
+		},
+		Food = {
+			"Morsel",
+			"Cooked Morsel",
+			"Steak",
+			"Cooked Steak",
+			"Berry",
+			"Carrot",
+			"Cake",
+			"Chilli",
+			"Stew",
+			"Meat? Sandwich",
+			"Corn",
+			"Pumpkin",
+		},
+		Fuel = { "Coal", "Oil Barrel", "Fuel Canister", "Biofuel" },
+		Metal = {
+			"Broken Fan",
+			"Sheet Metal",
+			"Bolt",
+			"Metal Chair",
+			"Broken Microwave",
+			"Old Car Engine",
+			"Old Radio",
+			"WashingMachine",
+			"Cultist Gem",
+			"Tyre",
+			"Gem of the Forest Fragment",
+			"UFO Junk",
+			"UFO Component",
+		},
+		Tool = {
+			"Old Flashlight",
+			"Strong Flashlight",
+			"Good Axe",
+			"Strong Axe",
+			"Chainsaw",
+			"Good Sack",
+			"Giant Sack",
+			"Kunai",
+			"Morningstar",
+			"Wildfire",
+			"Infernal Sack",
+			"Defense Blueprint",
+			"Bear Trap Blueprint",
+			"Lava Mine Blueprint",
+			"MedKit",
+			"Bandage",
+			"Spear",
+			"Poison Spear",
+			"Thorn Body",
+			"Obsidiron Body",
+			"Obsidiron Hammer",
+			"Obsidiron Boots",
+			"Cultist King Mace",
+		},
+		Gun = {
+			"Revolver",
+			"Revolver Ammo",
+			"Rifle",
+			"Rifle Ammo",
+			"Tactical Shotgun",
+			"Raygun",
+			"Laser Canon",
+			"Crossbow",
+			"Infernal Crossbow",
+			"Leather Body",
+			"Iron Body",
+			"Alien Amour",
+		},
+		Other = {
+			"Halloween Candle",
+			"Meteor Shard",
+			"Gold Shard",
+			"Raw Obsidiron Ore",
+			"Scalding Obsidiron Ingot",
+			"Obsidiron Ingot",
+			"Anvil Front",
+			"Anvil Base",
+			"Anvil Back",
+			"Sacrifice Totem",
+			"Bunny Foot",
+			"Wolf Pelt",
+			"Alpha Wolf Pelt",
+			"Bear Pelt",
+			"Wolf Corpse",
+			"Alpha Wolf Corpse",
+			"Bear Corpse",
+			"Polar Bear Pelt",
+			"Coin Stack",
+			"Arctic Wolf Pelt",
+			"Mammoth Tusk",
+			"Cultist King Antler",
+			"Scorpion Shell",
+		},
+	}
+
+	do
+		local tbl4 = { "Fuel", "Resources", "Metal", "Food", "Tool", "Gun", "Other" }
+		local tbl5 = {}
+
+		for _, v in ipairs(tbl4) do
+			for _, v17 in ipairs(getgenv().TypeSelect[v]) do
+				tbl5[v17] = v
+			end
+		end
+
+		local tbl6 = {
+			"morsel",
+			"steak",
+			"ribs",
+			"cake",
+			"apple",
+			"stew",
+			"sandwich",
+			"corn",
+			"carrot",
+			"lollypop",
+			"chowder",
+			"pumpkin",
+			"jelly",
+			"dinner",
+			"berry",
+			"chilli",
+			"stuffing",
+			"turkey",
+			"potato",
+			"casserole",
+			"pepper",
+			"juice",
+			"strawberry",
+			"meat",
+			"eel",
+			"lionfish",
+			"shark",
+			"swordfish",
+			"salmon",
+			"mackerel",
+			"clownfish",
+			"char",
+			"candy",
+			"chocolate",
+			"fish",
+			"honeycomb",
+			"egg",
+			"mre",
+			"fruit",
+			"drink",
+			"soup",
+			"pie",
+			"burger",
+			"snack",
+		}
+
+		local tbl7 = {
+			"gun",
+			"revolver",
+			"rifle",
+			"shotgun",
+			"cannon",
+			"raygun",
+			"crossbow",
+			"ammo",
+			"blowpipe",
+			"flamethrower",
+			"pelter",
+			"dissolve ray",
+			"blaster",
+			"laser",
+			"bow",
+			"pistol",
+			"launcher",
+		}
+
+		local tbl8 = {
+			"axe",
+			"sack",
+			"flashlight",
+			"spear",
+			"sword",
+			"shield",
+			"katana",
+			"kunai",
+			"morningstar",
+			"hammer",
+			"staff",
+			"dagger",
+			"mace",
+			"scythe",
+			"trident",
+			"trap",
+			"flute",
+			"rod",
+			"helmet",
+			"medkit",
+			"meds kit",
+			"bandage",
+			"blueprint",
+			"tablet",
+			"recipe",
+			"paint",
+			"watering can",
+			"boots",
+			"armour",
+			"armor",
+			"body",
+			"cloak",
+			"shuriken",
+			"shovel",
+			"skates",
+			"spanner",
+			"grenade",
+			"dynamite",
+			"scanner",
+			"claws",
+			"pickaxe",
+			"sickle",
+			"vest",
+			"key",
+			"tool",
+			"kit",
+			"pack",
+			"pouch",
+		}
+
+		local tbl9 = {
+			"metal",
+			"microwave",
+			"washing machine",
+			"washingmachine",
+			"tyre",
+			"radio",
+			"car engine",
+			"gears",
+			"ufo component",
+			"ufo junk",
+			"ufo scrap",
+			"broken fan",
+			"super bolt",
+			"bolt",
+			"iron",
+			"steel",
+			"copper",
+			"bronze",
+			"scrap",
+			"part",
+			"wire",
+			"circuit",
+			"chip",
+		}
+
+		local tbl10 = {
+			"log",
+			"plank",
+			"sapling",
+			"pelt",
+			"diamond",
+			"feather",
+			"shell",
+			"antler",
+			"tusk",
+			"gem",
+			"shard",
+			"ore",
+			"ingot",
+			"fur tuft",
+			"flower",
+			"petal",
+			"bulb",
+			"mandrake",
+			"dripleaf",
+			"vine",
+			"acorn",
+			"seed",
+			"wood",
+			"stone",
+			"rock",
+			"crystal",
+			"leather",
+			"bone",
+			"fossil",
+			"relic",
+			"artifact",
+			"totem",
+			"fragment",
+			"essence",
+		}
+
+		local function fn12(arg, arg2)
+			for _, v in ipairs(arg2) do
+				if string.find(arg, v, 1, true) then
+					return true
+				end
+			end
+
+			return false
+		end
+
+		local tbl11 = {}
+
+		local function fn13(arg, arg2)
+			if tbl5[arg] then
+				return tbl5[arg]
+			end
+
+			if tbl11[arg] then
+				return tbl11[arg]
+			end
+			local str2 = nil
+
+			if arg2 then
+				if arg2:GetAttribute("RestoreHunger") ~= nil then
+					str2 = "Food"
+				end
+
+				if not str2 and (arg2:GetAttribute("AmmoType") ~= nil or arg2:GetAttribute("ProjectileDamage") ~= nil) then
+					str2 = "Gun"
+				end
+
+				local str3 = tostring(arg2:GetAttribute("ToolName") or "")
+
+				if not str2 and str3 == "Firearm" then
+					str2 = "Gun"
+				end
+
+				if not str2 and (arg2:GetAttribute("Interaction") == "Tool" or str3 ~= "") then
+					str2 = "Tool"
+				end
+
+				if not str2 and arg2:GetAttribute("FuelValue") ~= nil then
+					str2 = "Fuel"
+				end
+			end
+
+			if not str2 then
+				local v = string.lower(arg)
+
+				if fn12(v, tbl6) then
+					str2 = "Food"
+				elseif v == "coal" or v == "biofuel" or string.find(v, "fuel", 1, true) or string.find(v, "oil barrel", 1, true) then
+					str2 = "Fuel"
+				elseif fn12(v, tbl7) then
+					str2 = "Gun"
+				elseif fn12(v, tbl8) then
+					str2 = "Tool"
+				elseif fn12(v, tbl9) then
+					str2 = "Metal"
+				elseif fn12(v, tbl10) then
+					str2 = "Resources"
+				else
+					str2 = "Other"
+				end
+			end
+
+			tbl11[arg] = str2
+			return str2
+		end
+
+		local tbl12 = {}
+
+		for _, v in ipairs(tbl4) do
+			tbl12[v] = {}
+
+			for _, v17 in ipairs(getgenv().TypeSelect[v]) do
+				table.insert(tbl12[v], v17)
+			end
+		end
+
+		local tbl13 = {}
+		local tbl14 = {}
+		local tbl15 = {}
+		local tbl16 = {}
+		local tbl17 = {}
+
+		local function fn14()
+			table.clear(tbl17)
+
+			for _, v in ipairs(tbl4) do
+				tbl13[v] = {}
+				tbl14[v] = false
+				local v17 = tbl16
+				v17[v] = v17[v] or {}
+				local v18 = ipairs
+				local tbl18 = tbl12[v] or {}
+
+				for _, v19 in v18(tbl18) do
+					tbl13[v][v19] = true
+					tbl17[v19] = true
+				end
+			end
+		end
+
+		fn14()
+
+		local function fn15(arg, arg2)
+			if type(arg) ~= "string" or arg == "" then
+				return false
+			end
+
+			if tbl17[arg] then
+				return false
+			end
+			local v = string
+			if v.find(v.lower(arg), "chest", 1, true) then
+				return false
+			end
+			local v17 = fn13(arg, arg2)
+			tbl13[v17][arg] = true
+			tbl17[arg] = true
+			tbl14[v17] = true
+			return true
+		end
+
+		local function fn16(arg)
+			local tbl18 = {}
+			local tbl19 = {}
+
+			for k in pairs(tbl13[arg]) do
+				local v = string
+
+				if v.find(v.lower(k), "chest", 1, true) then
+					tbl13[arg][k] = nil
+				else
+					table.insert(tbl18, k)
+					tbl19[k] = string.lower(k)
+				end
+			end
+
+			table.sort(tbl18, function(arg2, arg3)
+				return tbl19[arg2] < tbl19[arg3]
+			end)
+
+			getgenv().TypeSelect[arg] = tbl18
+			tbl14[arg] = false
+			return tbl18
+		end
+
+		local function fn17()
+			for _, v in ipairs(tbl4) do
+				fn16(v)
+			end
+		end
+
+		local flag4 = false
+		local v = flag4
+
+		local function fn18(arg, arg2)
+			if flag4 then
+				if type(arg2) == "function" then
+					task.spawn(function()
+						while flag4 do
+							task.wait(0.1)
+						end
+
+						arg2()
+					end)
+				end
+
+				return
+			end
+
+			flag4 = true
+
+			task.spawn(function()
+				pcall(function()
+					local children = items2:GetChildren()
+
+					for i, child in ipairs(children) do
+						fn15(child.Name, child)
+
+						if i % 100 == 0 then
+							RunService.Heartbeat:Wait()
+						end
+					end
+
+					if v then
+						local foryxeAdminV3 = ReplicatedStorage3:FindFirstChild("ForyxeAdmin_V3")
+						local enumHandler = foryxeAdminV3 and foryxeAdminV3:FindFirstChild("EnumHandler")
+						local enums = enumHandler and enumHandler:FindFirstChild("Enums")
+						local itemnames = enums and enums:FindFirstChild("itemnames")
+						local attribute = itemnames and itemnames:GetAttribute("EnumValues")
+
+						if type(attribute) == "string" then
+							local v17 = string.split(attribute, "\\")
+
+							for i, v18 in ipairs(v17) do
+								fn15(v18)
+
+								if i % 100 == 0 then
+									RunService.Heartbeat:Wait()
+								end
+							end
+						end
+					end
+
+					for _, v17 in ipairs(tbl4) do
+						if tbl14[v17] then
+							local v18 = fn16(v17)
+							local v19 = tbl15[v17]
+
+							if v19 then
+								RunService.Heartbeat:Wait()
+								v19:Refresh(v18)
+								v19:Select(tbl16[v17] or {})
+							end
+						end
+					end
+				end)
+
+				flag4 = false
+
+				if type(arg2) == "function" then
+					task.wait(0.1)
+					arg2()
+				end
+			end)
+		end
+
+		fn17()
+		RunService.Heartbeat:Wait()
+		v7:Space()
+		_G.ItemToPos = "Player"
+
+		local v17 = v7:Section({
+			Title = "Bring Settings",
+			ConfigFlagKey = "Settings",
+			Icon = "settings",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v17:Dropdown({
+			Title = "Drop Item To",
+			Values = { "Player", "Campfire", "Scrapper" },
+			Value = "Player",
+			Callback = function(c)_G.ItemToPos=c end,
+		})
+
+		_G.BringWithoutTPMode = "Normal"
+
+		v17:Dropdown({
+			Title = "Bring Mode",
+			Values = { "Normal", "Fast" },
+			Value = "Normal",
+			Callback = function(c)_G.BringWithoutTPMode=c end,
+		})
+
+		v17:Toggle({
+			Title = "Admin Only Items",
+			Desc = "Include items from admin folder in database",
+			Value = false,
+			Type = "Checkbox",
+			Callback = function(d)if d== v then return end  v =d  fn18 (true)end,
+		})
+
+		v17:Button({
+			Title = "Refresh Item Database",
+			Icon = "refresh-cw",
+			Callback = function() fn18 (true) lib :Notify{Title="Bring database refreshed",Content="Loaded the complete replicated item catalog.",Duration=0b11}end,
+		})
+
+		v7:Space()
+
+		local tbl18 = {
+			Fuel = "flame",
+			Resources = "logs",
+			Metal = "wrench",
+			Food = "beef",
+			Tool = "hammer",
+			Gun = "crosshair",
+			Other = "package",
+		}
+
+		for i, v18 in ipairs(tbl4) do
+			local v19 = getgenv().TypeSelect[v18]
+			v7:Space()
+
+			local v20 = v7:Section({
+				Title = v18,
+				ConfigFlagKey = v18 .. " Section",
+				Icon = tbl18[v18] or "box",
+				Box = true,
+				BoxBorder = true,
+				Opened = true,
+			})
+
+			local tbl19 = {}
+
+			tbl15[v18] = v20:Dropdown({
+				Title = "Select " .. v18,
+				Values = v19,
+				Value = {},
+				Multi = true,
+				AllowNone = true,
+				Callback = function(d) tbl19 =d  tbl16 [ v18 ]=d end,
+			})
+
+			v20:Button({
+				Title = "Bring " .. v18,
+				Desc = "Bring selected " .. v18 .. " items",
+				Callback = function()if _G.BringWithoutTPMode=="Fast"then  fn10 ( tbl19 )else  fn11 ( tbl19 )end end,
+			})
+
+			if i % 2 == 0 then
+				RunService.Heartbeat:Wait()
+			end
+		end
+
+		task.spawn(function()
+			pcall(function()
+				lib:Notify({
+					Title = "Getting Item Data..",
+					Content = "Script is getting item data in background...",
+					Duration = 3,
+					Icon = "database",
+				})
+			end)
+
+			task.wait(1.5)
+
+			pcall(function()
+				lib:Notify({
+					Title = "Item Data Loaded",
+					Content = "Bring item database is ready to use.",
+					Duration = 3,
+					Icon = "check-circle",
+				})
+			end)
+		end)
+
+		if getgenv().__FN99BringItemConnection then
+			pcall(function()
+				getgenv().__FN99BringItemConnection:Disconnect()
+			end)
+		end
+
+		local childAdded = items2.ChildAdded
+
+		getgenv().__FN99BringItemConnection = childAdded:Connect(function(arg)
+			fn15(arg.Name, arg)
+		end)
+	end
+
+	RunService.Heartbeat:Wait()
+
+	local v17 = v8:Section({
+		Title = "Locations",
+		ConfigFlagKey = "Teleport",
+		Icon = "map-pin",
+		Box = true,
+		BoxBorder = true,
+		Opened = true,
+	})
+
+	v17:Button({
+		Title = "Tp to Campfire",
+		Locked = false,
+		Callback = function()local f=game:GetService"Players".LocalPlayer if f and f.Character and f.Character:FindFirstChild"HumanoidRootPart"then f.Character:PivotTo(CFrame.new(0,0b1001,0))end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Fish",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local i,m=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"and workspace.Map:FindFirstChild"Landmarks"and workspace.Map.Landmarks:FindFirstChild"Fishing Hut"if i and m then i.CFrame=m:GetPivot().Position and CFrame.new(m:GetPivot().Position)or m.CFrame elseif not m then  fn3 ("No Fishing Hut","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Skills Building",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Skills Building"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Skills Building","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Stronghold",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Stronghold"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Stronghold","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to ToolWorkshop",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"ToolWorkshop"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No ToolWorkshop","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Sacrifice area",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local D,i=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"if not i then return  fn3 ("No Sacrifice","Map not found","warning",0b10)end local l=i:FindFirstChild"Landmarks"if not l then return  fn3 ("No Sacrifice","Landmarks not found","warning",0b10)end local o=l:FindFirstChild"Volcano"if not o then return  fn3 ("No Sacrifice","Volcano not found","warning",0b10)end local r=o:FindFirstChild"Functional"if not r then return  fn3 ("No Sacrifice","Functional not found","warning",0b10)end local B=r:FindFirstChild"Sacrifice"if not B then return  fn3 ("No Sacrifice","Sacrifice not found","warning",0b10)end if D then local E if B:IsA"BasePart"then E=B elseif B:IsA"Model"then E=B.PrimaryPart or B:FindFirstChildWhichIsA"BasePart"end if E then D.CFrame=E.CFrame+Vector3.new(0,0b101,0)else  fn3 ("No Sacrifice","Cannot find part inside Sacrifice model","warning",0b10)end end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Ice Temple",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Ice Temple"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Ice Temple","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Snow Clothing Shop",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Snow Clothing Shop"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Snow Clothing Shop","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Research Facility",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Research Facility"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Research Facility","Please expand map","warning",0b10)end end,
+	})
+
+	v17:Button({
+		Title = "Tp to Research Outpost",
+		Locked = false,
+		Callback = function()local f=game.Players.LocalPlayer local q,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",workspace:FindFirstChild"Map"local p=j and j:FindFirstChild"Landmarks"and j.Landmarks:FindFirstChild"Research Outpost"if q and p then local r=p.PrimaryPart and p.PrimaryPart.CFrame or p:GetPivot()q.CFrame=r else  fn3 ("No Research Outpost","Please expand map","warning",0b10)end end,
+	})
+
+	v8:Space()
+
+	do
+		local v = v8:Section({
+			Title = "Player Teleport",
+			ConfigFlagKey = "Player",
+			Icon = "users",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		local tbl4 = {}
+		local v18 = nil
+
+		local function fn12()
+			tbl4 = {}
+			local v19 = ipairs
+			local Players2 = game:GetService("Players")
+
+			for _, player_ in v19(Players2:GetPlayers()) do
+				table.insert(tbl4, player_.Name)
+			end
+
+			if v18 then
+				v18:Refresh(tbl4)
+			end
+		end
+
+		fn12()
+		game:GetService("Players").PlayerAdded:Connect(fn12)
+		game:GetService("Players").PlayerRemoving:Connect(fn12)
+
+		v18 = v:Dropdown({
+			Title = "Select Player",
+			Values = tbl4,
+			Value = "None",
+			Callback = function(c)_G.SelectedTpPlayer=c end,
+		})
+
+		v:Button({
+			Title = "Tp to Selected Player",
+			Callback = function()local f=game:GetService"Players".LocalPlayer local m,j=f.Character and f.Character:FindFirstChild"HumanoidRootPart",_G.SelectedTpPlayer and game:GetService"Players":FindFirstChild(_G.SelectedTpPlayer)local n=j and j.Character and j.Character:FindFirstChild"HumanoidRootPart"if m and n then m.CFrame=n.CFrame+Vector3.new(0,0b11,0)else  fn3 ("Teleport","Invalid player or no character","warning",0b10)end end,
+		})
+	end
+
+	do
+		local v = v8:Section({
+			Title = "NPC Teleport",
+			ConfigFlagKey = "NPC",
+			Icon = "bot",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		local tbl4 = {}
+		local v18 = nil
+
+		local function fn12()
+			tbl4 = {}
+			local characters2 = workspace:FindFirstChild("Characters")
+
+			if characters2 then
+				for _, child in ipairs(characters2:GetChildren()) do
+					if child:IsA("Model") and not table.find(tbl4, child.Name) then
+						table.insert(tbl4, child.Name)
+					end
+				end
+			end
+
+			table.sort(tbl4)
+
+			if #tbl4 == 0 then
+				table.insert(tbl4, "None")
+			end
+		end
+
+		local function fn13()
+			fn12()
+
+			if v18 then
+				v18:Refresh(tbl4)
+			end
+		end
+
+		fn12()
+
+		v18 = v:Dropdown({
+			Title = "Select NPC",
+			Values = tbl4,
+			Value = "None",
+			Callback = function(c)_G.SelectedTpNpc=c end,
+		})
+
+		v:Button({
+			Title = "Tp to NPC",
+			Callback = function()local t=_G.SelectedTpNpc if not t or t=="None"then return  fn3 ("Tp to NPC","No NPC selected","warning",0b10)end local h=workspace:FindFirstChild"Characters"local o=h and h:FindFirstChild(t)local s,r=o and(o:FindFirstChild"HumanoidRootPart"or o.PrimaryPart or o:FindFirstChildWhichIsA"BasePart"),game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild"HumanoidRootPart"if r and s then r.CFrame=s.CFrame  fn3 ("Tp to NPC","Teleported to "..t,"info",0b10)else  fn3 ("Tp to NPC","Target NPC or part not found","warning",0b10)end end,
+		})
+
+		v:Button({
+			Title = "Refresh NPC List",
+			Callback = function() fn13 () fn3 ("Tp to NPC","NPC list refreshed","info",1.5)end,
+		})
+	end
+
+	do
+		local function fn12()
+			if _G.TreePreviewParts then
+				for _, treePreviewPart in ipairs(_G.TreePreviewParts) do
+					treePreviewPart:Destroy()
+				end
+			end
+
+			_G.TreePreviewParts = {}
+		end
+
+		local function fn13(arg)
+			fn12()
+			if not _G.ShowcasePlant then
+				return
+			end
+
+			for _, v in ipairs(arg) do
+				local part = Instance.new("Part")
+				part.Size = Vector3.new(0.5, 0.5, 0.5)
+				local v18 = Enum
+				part.Shape = v18.PartType.Ball
+				part.Material = v18.Material.Neon
+				part.Color = Color3.fromRGB(0, 255, 120)
+				part.Anchored = true
+				part.CanCollide = false
+				part.Position = Vector3.new(v.X, _G.ShapeHeight or 0, v.Z)
+				part.Parent = Workspace
+				table.insert(_G.TreePreviewParts, part)
+			end
+		end
+
+		local function fn14()
+			if not _G.ShowcasePlant then
+				return
+			end
+			local shape = _G.Shape
+			local v = getgenv().TreeShapes[shape]
+			if not v then
+				return
+			end
+			local position
+
+			if _G.PositionsChosenShape == "Player" then
+				local character = localPlayer.Character
+
+				if character and character:FindFirstChild("HumanoidRootPart") then
+					position = character.HumanoidRootPart.Position
+				else
+					position = Vector3.zero
+				end
+			elseif _G.PositionsChosenShape == "Last Planted" and _G.LastPlantPos then
+				position = _G.LastPlantPos
+			else
+				position = Workspace:WaitForChild("Map"):WaitForChild("Campground"):WaitForChild("MainFire"):GetPivot().Position
+			end
+
+			local v18 = v(position, _G.ShapeRadius or 20, _G.ShapeSpacing or 1)
+			fn13(v18)
+		end
+
+		getgenv().TreeShapes = {
+			Square = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+				local num2 = tonumber(arg3)
+
+				for i = -num, num, num2 do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z - num)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z + num)
+				end
+
+				for i = -num + num2, num - num2, num2 do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X - num, 0, arg.Z + i)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + num, 0, arg.Z + i)
+				end
+
+				return tbl4
+			end,
+			Circle = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+				local v = math
+				local v18 = v.floor(2 * v.pi * num / tonumber(arg3))
+				local n = 2 * v.pi / v18
+
+				for i = 0, v18 - 1 do
+					local n3 = n * i
+					local n4 = #tbl4 + 1
+					local z = arg.Z
+					tbl4[n4] = Vector3.new(arg.X + num * math.cos(n3), 0, z + num * math.sin(n3))
+				end
+
+				return tbl4
+			end,
+			Spiral = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local n = 0
+				local v = n
+				local num = tonumber(arg2)
+				local num2 = tonumber(arg3)
+
+				while n < num do
+					local n3 = #tbl4 + 1
+					local z = arg.Z
+					tbl4[n3] = Vector3.new(arg.X + n * math.cos(v), 0, z + n * math.sin(v))
+					v += 0.2
+					n += num2 / 2 * math.pi
+				end
+
+				return tbl4
+			end,
+			Triangle = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+				local num2 = tonumber(arg3)
+
+				for i = -num, num, num2 do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z + num)
+				end
+
+				for i = 0, num, num2 do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X - num + i, 0, arg.Z + num - i)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + num - i, 0, arg.Z + num - i)
+				end
+
+				return tbl4
+			end,
+			Diamond = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+
+				for i = -num, num, tonumber(arg3) do
+					local n = num - math.abs(i)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z + n)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z - n)
+				end
+
+				return tbl4
+			end,
+			Heart = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+
+				for i = 0, math.pi, tonumber(arg3) / 20 do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + num * 16 * math.sin(i) ^ 3 * 0.1, 0, arg.Z + num * (13 * math.cos(i) - 5 * math.cos(2 * i) - 2 * math.cos(3 * i) - math.cos(4 * i)) * 0.1)
+				end
+
+				return tbl4
+			end,
+			Cross = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+
+				for i = -num, num, tonumber(arg3) do
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + i, 0, arg.Z)
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X, 0, arg.Z + i)
+				end
+
+				return tbl4
+			end,
+			Star = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+				tonumber(arg3)
+				local n = math.pi / 5
+
+				for i = 0, 9 do
+					local n3 = i % 2 == 0 and num or num * 0.5
+					local n4 = n * i
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + n3 * math.cos(n4), 0, arg.Z + n3 * math.sin(n4))
+				end
+
+				return tbl4
+			end,
+			Pentagon = function(arg, arg2, arg3)
+				local tbl4 = {}
+				local num = tonumber(arg2)
+				tonumber(arg3)
+				local n = 2 * math.pi / 5
+
+				for i = 0, 4 do
+					local n3 = i * n
+					tbl4[#tbl4 + 1] = Vector3.new(arg.X + num * math.cos(n3), 0, arg.Z + num * math.sin(n3))
+				end
+
+				return tbl4
+			end,
+		}
+
+		local flag4 = true
+		local tbl4 = {}
+		local tbl5 = {}
+
+		local function createBillboardGui()
+			local assets = ReplicatedStorage2:FindFirstChild("Assets")
+			local interface = assets and assets:FindFirstChild("Interface")
+			local healthBars = interface and interface:FindFirstChild("HealthBars")
+			local healthBar = healthBars and healthBars:FindFirstChild("HealthBar")
+			if healthBar then
+				return healthBar:Clone()
+			end
+			local billboardGui = Instance.new("BillboardGui")
+			billboardGui.Name = "HealthBar"
+			billboardGui.Size = UDim2.new(4, 0, 0.8, 0)
+			billboardGui.AlwaysOnTop = true
+			billboardGui.MaxDistance = 300
+			billboardGui.LightInfluence = 0
+			local imageButton = Instance.new("ImageButton")
+			imageButton.Name = "HealthBar"
+			imageButton.Size = UDim2.new(0.8, 0, 0.5, 0)
+			imageButton.Position = UDim2.new(0.5, 0, 0.5, 0)
+			imageButton.AnchorPoint = Vector2.new(0.5, 0.5)
+			imageButton.BackgroundColor3 = Color3.fromRGB(43, 43, 43)
+			imageButton.BorderSizePixel = 0
+			imageButton.Parent = billboardGui
+			local uiStroke = Instance.new("UIStroke")
+			uiStroke.Color = Color3.fromRGB(20, 20, 20)
+			uiStroke.Thickness = 1
+			uiStroke.Parent = imageButton
+			local imageButton2 = Instance.new("ImageButton")
+			imageButton2.Name = "Bar"
+			imageButton2.Size = UDim2.new(1, 0, 1, 0)
+			imageButton2.Position = UDim2.new(0, 0, 0.5, 0)
+			imageButton2.AnchorPoint = Vector2.new(0, 0.5)
+			imageButton2.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+			imageButton2.BorderSizePixel = 0
+			imageButton2.Parent = imageButton
+
+			for i = 1, 4 do
+				local frame = Instance.new("Frame")
+				frame.Name = "HealthLine"
+				frame.Size = UDim2.new(0, 1, 1, 0)
+				frame.Position = UDim2.new(i * 0.2, 0, 0.5, 0)
+				frame.AnchorPoint = Vector2.new(0.5, 0.5)
+				frame.BackgroundColor3 = Color3.fromRGB(43, 43, 43)
+				frame.BorderSizePixel = 0
+				frame.ZIndex = 2
+				frame.Parent = imageButton
+			end
+
+			return billboardGui
+		end
+
+		local function fn15(arg, arg2)
+			if not arg or not arg.Parent or not arg2 or not arg2.Parent then
+				return
+			end
+			local attribute = arg:GetAttribute("Health")
+			if not attribute then
+				arg2.Enabled = false
+				return
+			end
+			local attribute2 = arg:GetAttribute("MaxHealth") or arg:GetAttribute("_XanderMaxHealth")
+
+			if not attribute2 or attribute2 <= 0 then
+				attribute2 = attribute
+				arg:SetAttribute("_XanderMaxHealth", attribute2)
+			end
+
+			local hitRegisters = arg:FindFirstChild("HitRegisters")
+
+			if hitRegisters then
+				local n = 0
+
+				for k, v in pairs(hitRegisters:GetAttributes()) do
+					if type(v) == "number" and (k:sub(1, 6) == "Local_" or k:find("Damage")) then
+						n += v
+					end
+				end
+
+				attribute = math.max(0, attribute - n)
+			end
+
+			local n = attribute2 and attribute2 > 0 and math.clamp(attribute / attribute2, 0, 1) or 0
+			local healthBar = arg2:FindFirstChild("HealthBar")
+			local bar = healthBar and healthBar:FindFirstChild("Bar")
+
+			if bar then
+				bar.Size = UDim2.new(n, 0, 1, 0)
+
+				if n <= 0.25 then
+					bar.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+				else
+					bar.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+				end
+			end
+
+			if attribute < attribute2 and attribute > 0 then
+				arg2.Enabled = true
+			else
+				arg2.Enabled = false
+			end
+		end
+
+		local function fn16(arg)
+			if not arg or not arg:IsA("Model") then
+				return
+			end
+			local flag5 = arg:GetAttribute("Resource") == "Tree"
+
+			if not flag5 then
+				local v = string
+				flag5 = v.find(v.lower(arg.Name), "tree", 1, true)
+			end
+
+			if not flag5 then
+				return
+			end
+			local trunk = arg:FindFirstChild("Trunk")
+
+			if trunk and not trunk:IsA("BasePart") then
+				trunk = trunk:FindFirstChildWhichIsA("BasePart")
+			end
+
+			if not trunk then
+				trunk = arg.PrimaryPart or arg:FindFirstChildWhichIsA("BasePart")
+			end
+
+			if not trunk or not trunk:IsA("BasePart") then
+				return
+			end
+
+			if tbl4[arg] then
+				pcall(function()
+					tbl4[arg]:Destroy()
+				end)
+
+				tbl4[arg] = nil
+			end
+
+			local v = createBillboardGui()
+			if not v then
+				return
+			end
+			local n = trunk.Size.Y / 2
+			local n3 = -n + 1
+			local n4 = n - 1
+			local n5 = n3 <= n4 and math.clamp(-n + 4.5, n3, n4) or n + 1
+			v.Name = "TreeCustomHealthBar"
+			v.Adornee = trunk
+			v.StudsOffset = Vector3.new(0, n5, 0)
+			v.Enabled = false
+			v.Parent = trunk
+			tbl4[arg] = v
+			fn15(arg, v)
+
+			local connection2 = arg:GetAttributeChangedSignal("Health"):Connect(function()
+				if flag4 then
+					fn15(arg, v)
+				end
+			end)
+
+			local connection3 = arg.AncestryChanged:Connect(function(child, parent)
+				if not parent then
+					if tbl4[arg] then
+						pcall(function()
+							tbl4[arg]:Destroy()
+						end)
+
+						tbl4[arg] = nil
+					end
+				end
+			end)
+
+			table.insert(tbl5, connection2)
+			table.insert(tbl5, connection3)
+		end
+
+		local function fn17(arg)
+			flag4 = arg
+
+			for _, v in ipairs(tbl5) do
+				if v and typeof(v.Disconnect) == "function" then
+					v:Disconnect()
+				end
+			end
+
+			table.clear(tbl5)
+
+			for _, v in pairs(tbl4) do
+				if v and v.Parent then
+					pcall(function()
+						v:Destroy()
+					end)
+				end
+			end
+
+			table.clear(tbl4)
+			if not arg then
+				return
+			end
+			local map = Workspace:FindFirstChild("Map")
+			local foliage = map and map:FindFirstChild("Foliage")
+
+			if foliage then
+				for _, child in ipairs(foliage:GetChildren()) do
+					fn16(child)
+				end
+
+				local connection2 = foliage.ChildAdded:Connect(function(child)
+					if flag4 then
+						task.wait(0.1)
+						fn16(child)
+					end
+				end)
+
+				table.insert(tbl5, connection2)
+			end
+
+			local connection2 = Workspace.DescendantAdded:Connect(function(descendant)
+				local isModel = flag4 and descendant:IsA("Model")
+
+				if isModel then
+					isModel = descendant:GetAttribute("Resource") == "Tree"
+
+					if not isModel then
+						local v = string
+						isModel = v.find(v.lower(descendant.Name), "tree", 1, true)
+					end
+				end
+
+				if isModel then
+					task.wait(0.1)
+					fn16(descendant)
+				end
+			end)
+
+			table.insert(tbl5, connection2)
+		end
+
+		v11:Space()
+
+		v11:Section({
+			Title = "Tree Visuals",
+			ConfigFlagKey = "Visuals",
+			Icon = "eye",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		}):Toggle({
+			Title = "Tree Health Bar",
+			Default = true,
+			Value = true,
+			Callback = function(c) fn17 (c)end,
+		})
+
+		fn17(true)
+		v11:Space()
+
+		local v = v11:Section({
+			Title = "Tree Builder",
+			ConfigFlagKey = "Settings",
+			Icon = "sprout",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v:Space()
+
+		v:Dropdown({
+			Title = "Shape",
+			Values = {
+				"Square",
+				"Circle",
+				"Spiral",
+				"Triangle",
+				"Diamond",
+				"Heart",
+				"Cross",
+				"Star",
+				"Pentagon",
+			},
+			Value = "Circle",
+			Callback = function(c)_G.Shape=c  fn14 ()end,
+		})
+
+		v:Slider({
+			Title = "Spacing",
+			Step = 0.1,
+			Value = { Min = 0.2, Max = 10, Default = 1 },
+			Callback = function(c)_G.ShapeSpacing=c  fn14 ()end,
+		})
+
+		v:Slider({
+			Title = "Size",
+			Step = 1,
+			Value = { Min = 5, Max = 200, Default = 20 },
+			Callback = function(c)_G.ShapeRadius=c  fn14 ()end,
+		})
+
+		v:Input({
+			Title = "Height",
+			Value = "4",
+			InputIcon = "chevron-up",
+			Type = "Input",
+			Placeholder = "",
+			Callback = function(c)_G.ShapeHeight=tonumber(c)or 0  fn14 ()end,
+		})
+
+		v:Dropdown({
+			Title = "Speed",
+			Values = { "Instant", "Fast", "Normal", "Slow" },
+			Value = "Instant",
+			Callback = function(c)_G.PlantSpeed=c end,
+		})
+
+		v:Dropdown({
+			Title = "Origin",
+			Values = { "Center", "Player", "Last Planted" },
+			Value = "Center",
+			Callback = function(c)_G.PositionsChosenShape=c  fn14 ()end,
+		})
+
+		v:Toggle({
+			Title = "Showcase plant",
+			Default = false,
+			Callback = function(d)_G.ShowcasePlant=d if d then  fn14 ()else  fn12 ()end end,
+		})
+
+		v:Button({
+			Title = "Build Plant (Inf Tree)",
+			Desc = "Consumes saplings from Items to plant trees in a shape pattern",
+			Callback = function()local s if _G.PositionsChosenShape=="Player"then local g= localPlayer .Character if g and g:FindFirstChild"HumanoidRootPart"then s=g.HumanoidRootPart.Position else s=Vector3.zero end elseif _G.PositionsChosenShape=="Last Planted"and _G.LastPlantPos then s=_G.LastPlantPos else local l= Workspace :WaitForChild"Map":WaitForChild"Campground":WaitForChild"MainFire"s=l:GetPivot().Position end local r=getgenv().TreeShapes[_G.Shape]if not r then return end local _a,va,x=r(s,_G.ShapeRadius or 0x14,_G.ShapeSpacing or 1),game:GetService"ReplicatedStorage", Workspace :FindFirstChild"Items"local ra=va:WaitForChild"TempStorage"local function ba()if not x then return nil end for bJ,B in pairs(x:GetChildren())do if B.Name=="Sapling"and B:FindFirstChild"HitBox"and B:HasTag"Plantable"then return B end end return nil end local function ma(T)local U,K,N,P=RaycastParams.new(), Workspace .Map:FindFirstChild"Ground", Workspace .Map:FindFirstChild"Snow",{}if K then table.insert(P,K)end if N then table.insert(P,N)end U.FilterDescendantsInstances=P U.FilterType=Enum.RaycastFilterType.Include U.IgnoreWater=true local W=workspace:Raycast(T+Vector3.new(0,0x14,0),Vector3.new(0,-0x50,0),U)return W and W.Position or nil end local Ha,Ja=0,0 _G.LastPlantIdx=0 for Ea,ja in ipairs(_a)do local wa=ba()if not wa then _G.LastPlantPos=Vector3.new(ja.X,_G.ShapeHeight or 0b100,ja.Z)_G.LastPlantIdx=Ea  fn3 ("Tree","No more saplings! Planted "..Ha..". Last pos saved.","warning",0b11)break end local oa=Vector3.new(ja.X,_G.ShapeHeight or 0b100,ja.Z)local Da,la=ma(oa)or oa,wa.Parent wa.Parent=ra local Aa local ya=pcall(function()Aa=va.RemoteEvents.RequestPlantItem:InvokeServer(wa,Da)end)if ya and Aa and Aa.Success then Ha=Ha+1 _G.LastPlantPos=Da _G.LastPlantIdx=Ea else Ja=Ja+1 end if _G.PlantSpeed=="Fast"then task.wait(0.02)elseif _G.PlantSpeed=="Normal"then task.wait(0.05)elseif _G.PlantSpeed=="Slow"then task.wait(0.1)end end  fn3 ("Tree","Planted "..Ha.." trees"..(Ja>0 and(", "..Ja.." failed")or""),"check",0b100)end,
+		})
+	end
+
+	local v18 = _G
+	v18.Speed = 27
+	v18.SpeedT = false
+	v18.JumpPower = 50
+	v18.JumpPowerT = false
+	RunService.Heartbeat:Wait()
+
+	do
+		local v19 = v9:Section({
+			Title = "Movement",
+			ConfigFlagKey = "Player",
+			Icon = "user",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v19:Slider({
+			Title = "Set WalkSpeed",
+			Step = 1,
+			Value = { Min = 27, Max = 430, Default = 27 },
+			Callback = function(c)_G.Speed=c end,
+		})
+
+		v19:Toggle({
+			Title = "Auto WalkSpeed",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(c)_G.SpeedT=c while _G.SpeedT do if game:GetService"Players".LocalPlayer.Character and game:GetService"Players".LocalPlayer.Character:FindFirstChild"Humanoid"then game:GetService"Players".LocalPlayer.Character.Humanoid.WalkSpeed=_G.Speed end task.wait()end end,
+		})
+
+		v19:Slider({
+			Title = "Set JumpPower",
+			Step = 1,
+			Value = { Min = 27, Max = 320, Default = 50 },
+			Callback = function(c)_G.JumpPower=c if not _G.JumpPowerT then return end local h= localPlayer .Character if h and h:FindFirstChildOfClass"Humanoid"then local k=h:FindFirstChildOfClass"Humanoid"if k.UseJumpPower then k.JumpPower=_G.JumpPower else k.JumpHeight=_G.JumpPower end end end,
+		})
+
+		v19:Toggle({
+			Title = "Auto JumpPower",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(j)_G.JumpPowerT=j local function o(i)if i then if i.UseJumpPower then i.JumpPower=_G.JumpPower else i.JumpHeight=_G.JumpPower end end end if j then if  localPlayer .Character and  localPlayer .Character:FindFirstChildOfClass"Humanoid"then o( localPlayer .Character:FindFirstChildOfClass"Humanoid")end  localPlayer .CharacterAdded:Connect(function(n)local p=n:WaitForChild("Humanoid",9000000000)task.wait(0.05)o(p)end)end end,
+		})
+
+		local v20 = game
+		local localPlayer3 = v20.Players.LocalPlayer
+		local UserInputService = v20:GetService("UserInputService")
+		local currentCamera = workspace.CurrentCamera
+		local character = localPlayer3.Character or localPlayer3.CharacterAdded:Wait()
+		local humanoid = character:WaitForChild("Humanoid")
+		local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+		local flag4 = false
+
+		if UserInputService then
+			local v = Enum
+			flag4 = table.find({ v.Platform.Android, v.Platform.IOS }, UserInputService:GetPlatform()) ~= nil
+		end
+
+		local tbl4 = { f = 0, b = 0, l = 0, r = 0 }
+
+		UserInputService.InputBegan:Connect(function(input, gameProcessed)
+			if gameProcessed then
+				return
+			end
+
+			if _G.SetSpeedFly and type(_G.SetSpeedFly) == "number" then
+				if input.KeyCode == Enum.KeyCode.W then
+					tbl4.f = _G.SetSpeedFly
+				elseif input.KeyCode == Enum.KeyCode.S then
+					tbl4.b = -_G.SetSpeedFly
+				elseif input.KeyCode == Enum.KeyCode.A then
+					tbl4.l = -_G.SetSpeedFly
+				elseif input.KeyCode == Enum.KeyCode.D then
+					tbl4.r = _G.SetSpeedFly
+				end
+			end
+		end)
+
+		UserInputService.InputEnded:Connect(function(input, gameProcessed)
+			if gameProcessed then
+				return
+			end
+
+			if input.KeyCode == Enum.KeyCode.W then
+				tbl4.f = 0
+			elseif input.KeyCode == Enum.KeyCode.S then
+				tbl4.b = 0
+			elseif input.KeyCode == Enum.KeyCode.A then
+				tbl4.l = 0
+			elseif input.KeyCode == Enum.KeyCode.D then
+				tbl4.r = 0
+			end
+		end)
+
+		local v21 = _G
+		v21.SetSpeedFly = 100
+		v21.StartFly = false
+		local tbl5 = { Active = false, PreviousPlatformStand = false, Velocity = nil, Gyro = nil }
+
+		Fly = function(startFly)
+			local v = _G
+			v.StartFly = startFly
+
+			if not v.StartFly then
+				if not tbl5.Active then
+					return
+				end
+
+				if tbl5.Velocity and tbl5.Velocity.Parent then
+					tbl5.Velocity:Destroy()
+				end
+
+				if tbl5.Gyro and tbl5.Gyro.Parent then
+					tbl5.Gyro:Destroy()
+				end
+
+				humanoid.PlatformStand = tbl5.PreviousPlatformStand == true
+				local v22 = tbl5
+				v22.Active = false
+				v22.Velocity = nil
+				v22.Gyro = nil
+				return
+			end
+
+			if not tbl5.Active then
+				local v22 = tbl5
+				v22.Active = true
+				v22.PreviousPlatformStand = humanoid.PlatformStand
+			end
+
+			while _G.StartFly do
+				if tbl5.Velocity and tbl5.Velocity.Parent and tbl5.Gyro and tbl5.Gyro.Parent then
+					local velocity = tbl5.Velocity
+					local gyro = tbl5.Gyro
+					velocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+					gyro.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+					humanoid.PlatformStand = true
+					gyro.CFrame = CFrame.new(humanoidRootPart.Position, humanoidRootPart.Position + currentCamera.CFrame.LookVector)
+					local vector = Vector3.zero
+
+					if flag4 then
+						local moveVector = require(localPlayer3.PlayerScripts:WaitForChild("PlayerModule"):WaitForChild("ControlModule")):GetMoveVector()
+
+						if moveVector.Magnitude > 0 then
+							vector = (currentCamera.CFrame.RightVector * moveVector.X + currentCamera.CFrame.LookVector * -moveVector.Z) * _G.SetSpeedFly
+						end
+					else
+						vector = currentCamera.CFrame.LookVector * (tbl4.f + tbl4.b) + currentCamera.CFrame.RightVector * (tbl4.r + tbl4.l)
+					end
+
+					velocity.Velocity = vector
+				else
+					local bodyVelocity = Instance.new("BodyVelocity")
+					local bodyGyro = Instance.new("BodyGyro")
+					bodyVelocity.Name = "VelocityHandler"
+					bodyVelocity.Parent = humanoidRootPart
+					local v22 = Vector3
+					bodyVelocity.MaxForce = v22.zero
+					bodyVelocity.Velocity = v22.zero
+					bodyGyro.Name = "GyroHandler"
+					bodyGyro.Parent = humanoidRootPart
+					bodyGyro.MaxTorque = v22.zero
+					bodyGyro.P = 1000
+					bodyGyro.D = 50
+					local v23 = tbl5
+					v23.Velocity = bodyVelocity
+					v23.Gyro = bodyGyro
+				end
+
+				task.wait()
+			end
+		end
+
+		v19:Slider({
+			Title = "Set Fly Speed",
+			Step = 1,
+			Value = { Min = 30, Max = 500, Default = 100 },
+			Callback = function(c)_G.SetSpeedFly=c end,
+		})
+
+		v19:Toggle({ Title = "Fly Toggle", Type = "Toggle", Default = false, Callback = function(c)Fly(c)end })
+		local tbl6 = nil
+
+		v19:Toggle({
+			Title = "Noclip",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(c)_G.NoclipCharacter=c if not _G.NoclipCharacter then if  tbl6 then for f,g in pairs( tbl6 )do if f and f.Parent then f.CanCollide=g end end  tbl6 =nil end return end  tbl6 ={}local j=game.Players.LocalPlayer.Character if j then for bP,m in ipairs(j:GetChildren())do if m:IsA"BasePart"then  tbl6 [m]=m.CanCollide end end end while _G.NoclipCharacter do local p=game.Players.LocalPlayer.Character if p then for bQ,v in pairs(p:GetChildren())do if v:IsA"BasePart"then if  tbl6 [v]==nil then  tbl6 [v]=v.CanCollide end if v.CanCollide==true then v.CanCollide=false end end end end task.wait()end end,
+		})
+	end
+
+	v10:Space()
+
+	do
+		local v19 = v10:Section({
+			Title = "Player Trap",
+			ConfigFlagKey = "Trap",
+			Icon = "skull",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v19:Paragraph({
+			Title = "How to use",
+			Desc = "You need a Bear Trap to kill people. Place one nearby, then select a player and toggle kill.",
+			Image = "info",
+			ImageSize = 20,
+			Locked = false,
+		})
+
+		v19:Space()
+		local tbl4 = {}
+		local v20 = ipairs
+		local Players2 = game:GetService("Players")
+
+		for _, player_ in v20(Players2:GetPlayers()) do
+			table.insert(tbl4, player_.Name)
+		end
+
+		v19:Dropdown({
+			Title = "choose player",
+			Values = tbl4,
+			Value = "None",
+			Callback = function(c)_G.PlayersTrollChoseCharacter=c end,
+		})
+
+		v19:Toggle({
+			Title = "Kill player",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(d)_G.AutoTrapPlayers=d if not d then return end task.spawn(function()while _G.AutoTrapPlayers do local i=game.Players[_G.PlayersTrollChoseCharacter]local v=i and i.Character and i.Character:FindFirstChild"HumanoidRootPart"if not v then task.wait(0.5)continue end for bT,B in ipairs(workspace:GetDescendants())do if B.Name=="Bear Trap"and B:IsA"Model"and B.PrimaryPart and B.Parent.Name=="Structures"then local D=B.PrimaryPart if D then pcall(function()sethiddenproperty(D,"NetworkOwnershipRule",Enum.NetworkOwnership.Manual)end)getgenv().Network=getgenv().Network or{BaseParts={},Velocity=Vector3.new(0b1110,0b1110,0b1110)}if not table.find(getgenv().Network.BaseParts,D)then table.insert(getgenv().Network.BaseParts,D)end B:PivotTo(v.CFrame*CFrame.new(0,0,-1))task.wait(0.05)game.ReplicatedStorage.RemoteEvents.RequestStartDraggingItem:FireServer(B)local A=B:FindFirstChildWhichIsA("ProximityPrompt",true)if A then fireproximityprompt(A)end task.wait(0.05)game.ReplicatedStorage.RemoteEvents.StopDraggingItem:FireServer(B)table.remove(getgenv().Network.BaseParts,table.find(getgenv().Network.BaseParts,D))pcall(function()sethiddenproperty(D,"NetworkOwnershipRule",Enum.NetworkOwnership.Automatic)end)end end end task.wait(0.1)end end)end,
+		})
+	end
+
+	v10:Space()
+
+	v10:Section({
+		Title = "Fun",
+		ConfigFlagKey = "Fun",
+		Icon = "sparkles",
+		Box = true,
+		BoxBorder = true,
+		Opened = true,
+	}):Paragraph({ Title = "soon", Desc = "coming soon", Icon = "lock", Locked = true })
+
+	v10:Space()
+
+	do
+		local v19 = v10:Section({
+			Title = "World & Performance",
+			ConfigFlagKey = "Others",
+			Icon = "ellipsis",
+			Box = true,
+			BoxBorder = true,
+			Opened = true,
+		})
+
+		v19:Space()
+
+		v19:Button({
+			Title = "Hide Big Trees",
+			Callback = function()local e=workspace:FindFirstChild"Map"and workspace.Map:FindFirstChild"Foliage"if not e then return end local l=0 for bT,i in ipairs(e:GetChildren())do if i.Name=="TreeBig1"or i.Name=="TreeBig2"or i.Name=="TreeBig3"then i:Destroy()l=l+1 end end  fn3 ("Hide Big Trees",l.." big trees removed.","check",0b11)end,
+		})
+
+		local tbl4 = { "Anvil Base", "Anvil Back", "Anvil Front" }
+
+		v19:Button({
+			Title = "Bring Anvil to Workshop",
+			Callback = function()task.spawn(function()local t=workspace.Map.Landmarks.ToolWorkshop_MeteorShower:FindFirstChild"Functional"local G=t and t:FindFirstChild"AnvilHologram"if not G then t=workspace.Map.Landmarks.ToolWorkshop:FindFirstChild"Functional"G=t and t:FindFirstChild"AnvilHologram"end if not G then warn"Kh\195\180ng t\195\172m th\225\186\165y AnvilHologram \225\187\159 c\225\186\163 hai khu v\225\187\177c, \196\145\225\187\163i ho\225\186\183c ki\225\187\131m tra map..."repeat task.wait(0.5)t=workspace.Map.Landmarks.ToolWorkshop_MeteorShower:FindFirstChild"Functional"G=t and t:FindFirstChild"AnvilHologram"if not G then t=workspace.Map.Landmarks.ToolWorkshop:FindFirstChild"Functional"G=t and t:FindFirstChild"AnvilHologram"end until G end for bU,w in ipairs( tbl4 )do local I=workspace.Items:FindFirstChild(w)if I and I:IsA"Model"and I.PrimaryPart then local N=I.PrimaryPart pcall(function()sethiddenproperty(N,"NetworkOwnershipRule",Enum.NetworkOwnership.Manual)end)getgenv().Network=getgenv().Network or{BaseParts={},Velocity=Vector3.new(0b1110,0b1110,0b1110)}if not table.find(getgenv().Network.BaseParts,N)then table.insert(getgenv().Network.BaseParts,N)end N.CFrame=G.CFrame+Vector3.new(0,0x14,0)task.wait(0.05) ReplicatedStorage3 .RemoteEvents.RequestStartDraggingItem:FireServer(I)task.wait(0.05) ReplicatedStorage3 .RemoteEvents.StopDraggingItem:FireServer(I)local M=table.find(getgenv().Network.BaseParts,N)if M then table.remove(getgenv().Network.BaseParts,M)end pcall(function()sethiddenproperty(N,"NetworkOwnershipRule",Enum.NetworkOwnership.Automatic)end)end end end)end,
+		})
+
+		local Lighting = game:GetService("Lighting")
+
+		local function fn12(arg)
+			for _, descendant in ipairs(arg:GetDescendants()) do
+				if descendant:IsA("Decal") or descendant:IsA("Texture") then
+					descendant:Destroy()
+				elseif descendant:IsA("ParticleEmitter") or descendant:IsA("Trail") or descendant:IsA("Fire") or descendant:IsA("Smoke") or descendant:IsA("Light") then
+					descendant.Enabled = false
+				elseif descendant:IsA("SurfaceGui") or descendant:IsA("BillboardGui") or descendant:IsA("SurfaceLight") then
+					descendant:Destroy()
+				elseif descendant:IsA("MeshPart") then
+					descendant.TextureID = ""
+					descendant.Reflectance = 0
+					descendant.Material = Enum.Material.Plastic
+					descendant.Color = Color3.fromRGB(127, 127, 127)
+				elseif descendant:IsA("UnionOperation") or descendant:IsA("Part") then
+					descendant.Material = Enum.Material.Plastic
+					descendant.Color = Color3.fromRGB(127, 127, 127)
+					descendant.Reflectance = 0
+				end
+			end
+		end
+
+		v19:Toggle({
+			Title = "Ultra Clean Mode",
+			Desc = "Removes textures, particles, shadows, terrain, and accessories to boost FPS.",
+			Default = false,
+			Callback = function(d)_G.UltraClean=d if d then task.spawn(function()while _G.UltraClean do pcall(function() Lighting .GlobalShadows=false  Lighting .FogEnd=9000000000  Lighting .Brightness=1  Lighting .OutdoorAmbient=Color3.fromRGB(0x7f,0x7f,0x7f) Lighting .Ambient=Color3.fromRGB(0b1111111,0b1111111,0b1111111)local k= Workspace :FindFirstChildOfClass"Terrain"if k then k:Clear()k.WaterWaveSize=0 k.WaterWaveSpeed=0 k.WaterReflectance=0 k.WaterTransparency=1 end  fn12 ( Workspace )for bW,m in ipairs( Players :GetPlayers())do local v=m.Character if v then for bZ,u in ipairs(v:GetChildren())do if u:IsA"Accessory"or u:IsA"Hat"or u:IsA"CharacterMesh"or(u:IsA"MeshPart"and u.Name~="HumanoidRootPart")then u:Destroy()end end  fn12 (v)end end end)task.wait(0b1111)end end)end end,
+		})
+
+		local tbl5 = nil
+
+		v19:Toggle({
+			Title = "Full Bright",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(c)_G.FullBrightEnabled=c if not _G.FullBrightEnabled then if  tbl5 then  Lighting .Ambient= tbl5 .Ambient  Lighting .OutdoorAmbient= tbl5 .OutdoorAmbient  Lighting .Brightness= tbl5 .Brightness  Lighting .ClockTime= tbl5 .ClockTime  Lighting .FogStart= tbl5 .FogStart  Lighting .FogEnd= tbl5 .FogEnd  Lighting .GlobalShadows= tbl5 .GlobalShadows if  tbl5 .ColorCorrection and  tbl5 .ColorCorrection.Parent then  tbl5 .ColorCorrection.Enabled= tbl5 .ColorCorrectionEnabled end  tbl5 =nil end return end if not  tbl5 then local g= Lighting :FindFirstChild"ColorCorrection"or  Lighting :FindFirstChildOfClass"ColorCorrectionEffect" tbl5 ={Ambient= Lighting .Ambient,OutdoorAmbient= Lighting .OutdoorAmbient,Brightness= Lighting .Brightness,ClockTime= Lighting .ClockTime,FogStart= Lighting .FogStart,FogEnd= Lighting .FogEnd,GlobalShadows= Lighting .GlobalShadows,ColorCorrection=g,ColorCorrectionEnabled=g and g.Enabled or false}end while _G.FullBrightEnabled do local l=Color3.new(1,1,1)if  Lighting .Ambient~=l then  Lighting .Ambient=l end if  Lighting .OutdoorAmbient~=l then  Lighting .OutdoorAmbient=l end if  Lighting .Brightness~=1 then  Lighting .Brightness=1 end if  Lighting .ClockTime~=0b1110 then  Lighting .ClockTime=0b1110 end if  Lighting .FogEnd~=0x186a0 then  Lighting .FogEnd=0x186a0 end if  tbl5 .ColorCorrection and  tbl5 .ColorCorrection.Parent then if  tbl5 .ColorCorrection.Enabled then  tbl5 .ColorCorrection.Enabled=false end end task.wait(0.5)end end,
+		})
+
+		v19:Toggle({
+			Title = "No Fog",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(c)_G.NoFog=c while _G.NoFog do for bX,e in pairs(workspace:FindFirstChild"Map"and workspace.Map:FindFirstChild"Boundaries"and workspace.Map.Boundaries:GetChildren()or{})do if not e:IsA"Model"then e:Destroy()end end task.wait(1)end end,
+		})
+
+		local v = _G
+		v.AntiVoid = false
+		v.AntiVoidY = -150
+		local connection2 = nil
+
+		local function fn13()
+			if connection2 then
+				connection2:Disconnect()
+				connection2 = nil
+			end
+		end
+
+		local function fn14()
+			fn13()
+
+			connection2 = RunService.Heartbeat:Connect(function()
+				if not _G.AntiVoid then
+					fn13()
+					return
+				end
+				local character = localPlayer.Character
+				local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+
+				if humanoidRootPart and humanoidRootPart.Position.Y <= _G.AntiVoidY then
+					humanoidRootPart.CFrame = CFrame.new(humanoidRootPart.Position.X, 5, humanoidRootPart.Position.Z)
+				end
+			end)
+		end
+
+		v19:Toggle({
+			Title = "Anti Void",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(d)_G.AntiVoid=d if d then  fn14 ()local g=tonumber(game:GetService"Players".LocalPlayer:PromptInput("Anti Void Y","Nh\225\186\173p gi\195\161 tr\225\187\139 Y \196\145\225\187\131 trigger",tostring(_G.AntiVoidY)))if g then _G.AntiVoidY=g end else  fn13 ()end end,
+		})
+
+		v19:Toggle({
+			Title = "Instant Proximity Prompt",
+			Type = "Toggle",
+			Default = false,
+			Callback = function(c)if c then if  connection then  connection :Disconnect() connection =nil end if fireproximityprompt then  connection = ProximityPromptService .PromptButtonHoldBegan:Connect(function(e)fireproximityprompt(e)end)end else if  connection then  connection :Disconnect() connection =nil end end end,
+		})
+
+		_G.UnlockFullMap = false
+		local genv3 = getgenv()
+		genv3.__FN99MapStreamRunId = genv3.__FN99MapStreamRunId or 0
+
+		local tbl6 = { ReadRadius = function(arg, arg2)
+			local ok, result = pcall(function()
+				return gethiddenproperty(workspace, arg)
+			end)
+
+			local num = ok and tonumber(result) or arg2
+			return num
+		end }
+
+		if genv3.__FN99OriginalStreamingTargetRadius == nil then
+			local StreamingTargetRadius = tbl6.ReadRadius("StreamingTargetRadius", 1024)
+			genv3.__FN99OriginalStreamingTargetRadius = StreamingTargetRadius >= 4096 and 1024 or StreamingTargetRadius
+		end
+
+		if genv3.__FN99OriginalStreamingMinRadius == nil then
+			local StreamingMinRadius = tbl6.ReadRadius("StreamingMinRadius", 64)
+			genv3.__FN99OriginalStreamingMinRadius = StreamingMinRadius >= 4096 and 64 or StreamingMinRadius
+		end
+
+		if genv3.__FN99OriginalStreamingEnabled == nil then
+			genv3.__FN99OriginalStreamingEnabled = true
+		end
+
+		if genv3.__FN99OriginalStreamOutBehavior == nil then
+			genv3.__FN99OriginalStreamOutBehavior = Enum.StreamOutBehavior.Opportunistic
+		end
+
+		if genv3.__FN99OriginalStreamingIntegrityMode == nil then
+			genv3.__FN99OriginalStreamingIntegrityMode = Enum.StreamingIntegrityMode.PauseOutsideLoadedArea
+		end
+
+		tbl6.SetRadii = function(arg, arg2)
+			if type(sethiddenproperty) ~= "function" then
+				return false
+			end
+
+			local ok = pcall(function()
+				sethiddenproperty(workspace, "StreamingTargetRadius", arg)
+			end)
+
+			local ok2 = pcall(function()
+				sethiddenproperty(workspace, "StreamingMinRadius", arg2)
+			end)
+
+			local v20 = ok and ok2
+			return v20
+		end
+
+		tbl6.SetEnabled = function(arg)
+			if type(sethiddenproperty) ~= "function" then
+				return false
+			end
+
+			local function fn15()
+				sethiddenproperty(workspace, "StreamingEnabled", arg)
+			end
+
+			return pcall(fn15)
+		end
+
+		tbl6.SetPolicy = function(arg, arg2)
+			local ok = pcall(function()
+				sethiddenproperty(workspace, "StreamOutBehavior", arg)
+			end)
+
+			local ok2 = pcall(function()
+				sethiddenproperty(workspace, "StreamingIntegrityMode", arg2)
+			end)
+
+			local v20 = ok and ok2
+			return v20
+		end
+
+		tbl6.CountItems = function()
+			local items3 = workspace:FindFirstChild("Items")
+			if not items3 then
+				return 0
+			end
+			local n = 0
+
+			for _, child in ipairs(items3:GetChildren()) do
+				if child:IsA("Model") and (child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart", true)) or child:IsA("BasePart") and child then
+					n += 1
+				end
+			end
+
+			return n
+		end
+
+		tbl6.StopPinning = function()
+			local v20 = ipairs
+			local fN99MapPinConnections = genv3.__FN99MapPinConnections or {}
+
+			for _, fN99MapPinConnection in v20(fN99MapPinConnections) do
+				pcall(function()
+					fN99MapPinConnection:Disconnect()
+				end)
+			end
+
+			genv3.__FN99MapPinConnections = {}
+		end
+
+		tbl6.StartPinning = function()
+			tbl6.StopPinning()
+			local fN99MapPinConnections = {}
+			genv3.__FN99MapPinConnections = fN99MapPinConnections
+
+			local function fn15(descendant)
+				if descendant:IsA("Model") then
+					pcall(function()
+						descendant.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+					end)
+				end
+			end
+
+			local v20 = workspace
+			local v21 = workspace
+
+			for _, v22 in ipairs({ workspace:FindFirstChild("Map"), v20:FindFirstChild("Structures"), v21:FindFirstChild("Items") }) do
+				if v22 then
+					fN99MapPinConnections[#fN99MapPinConnections + 1] = v22.DescendantAdded:Connect(fn15)
+					local n = 0
+
+					for _, descendant in ipairs(v22:GetDescendants()) do
+						fn15(descendant)
+						n += 1
+
+						if n % 1000 == 0 then
+							task.wait()
+						end
+					end
+				end
+			end
+		end
+
+		tbl6.RevealMap = function()
+			if type(getgc) ~= "function" or not debug or type(debug.getupvalues) ~= "function" then
+				return false
+			end
+			local v20 = nil
+			local v21 = nil
+
+			for _, v22 in ipairs(getgc(true)) do
+				if type(v22) == "function" then
+					local ok, result = pcall(debug.info, v22, "n")
+
+					if ok and (result == "UncoverTilesAroundPlayer" or result == "UpdateRow") then
+						local ok2, result2 = pcall(debug.info, v22, "s")
+
+						if ok2 and string.find(tostring(result2), "MapDrawClient", 1, true) then
+							if result == "UncoverTilesAroundPlayer" then
+								v20 = v22
+							else
+								v21 = v22
+							end
+						end
+					end
+				end
+
+				if not (v20 and v21) then
+					continue
+				end
+				break
+			end
+
+			if not v20 or not v21 then
+				return false
+			end
+			local v22 = debug.getupvalues(v20)
+			local v23 = v22 and v22[4]
+			local v24 = v22 and v22[5]
+			if type(v23) ~= "table" then
+				return false
+			end
+			local tbl7 = {}
+
+			for k, v25 in pairs(v23) do
+				if type(v25) == "table" then
+					for k2, v26 in pairs(v25) do
+						if v26 == "Fog" then
+							v25[k2] = "Discovered"
+							tbl7[k] = true
+							local flag4 = type(v24) == "table" and v24[k] and v24[k][k2]
+
+							if type(flag4) == "table" then
+								for _, v27 in pairs(flag4) do
+									if typeof(v27) == "Instance" and v27:IsA("GuiObject") then
+										v27.Visible = true
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+
+			local n = 0
+
+			for k in pairs(tbl7) do
+				pcall(v21, k)
+				n += 1
+
+				if n % 8 == 0 then
+					task.wait()
+				end
+			end
+
+			return true
+		end
+
+		local v20 = nil
+
+		v20 = v19:Toggle({
+			Title = "Expand Map",
+			Default = false,
+			Callback = function(e) genv3 .__FN99MapStreamRunId+=1 local Pb= genv3 .__FN99MapStreamRunId _G.UnlockFullMap=e if not e then if  genv3 .__FN99ExpandCompleting then  genv3 .__FN99ExpandCompleting=false return end  tbl6 .StopPinning() tbl6 .SetEnabled( genv3 .__FN99OriginalStreamingEnabled) tbl6 .SetPolicy( genv3 .__FN99OriginalStreamOutBehavior, genv3 .__FN99OriginalStreamingIntegrityMode) tbl6 .SetRadii( genv3 .__FN99OriginalStreamingTargetRadius, genv3 .__FN99OriginalStreamingMinRadius)return end local g=workspace:GetAttribute"MapRange"if g~=0x578 then  fn3 ("Request Campfire Lv5!","Reach Campfire Lv 5 Before Run Script","triangle-alert",0b100)_G.UnlockFullMap=false  tbl6 .StopPinning() tbl6 .SetEnabled( genv3 .__FN99OriginalStreamingEnabled) tbl6 .SetPolicy( genv3 .__FN99OriginalStreamOutBehavior, genv3 .__FN99OriginalStreamingIntegrityMode)return end  fn3 ("Expand Map","Loading every real map zone...","map",0b11) tbl6 .SetEnabled(true) tbl6 .SetPolicy(Enum.StreamOutBehavior.LowMemory,Enum.StreamingIntegrityMode.Disabled) tbl6 .SetRadii(0x1000,0x1000)task.spawn(function()local Nb=false task.spawn(function() tbl6 .RevealMap()Nb=true end)local n=workspace:FindFirstChild"Map"and workspace.Map:FindFirstChild"Campground"and workspace.Map.Campground:FindFirstChild"MainFire"local Ba,rb=n and n:GetPivot().Position or Vector3.zero,game:GetService"Players".LocalPlayer local qa=rb.Character or rb.CharacterAdded:Wait()local xb=qa:WaitForChild"HumanoidRootPart"local ub,wb,yb=xb.CFrame,xb.AssemblyLinearVelocity,xb.AssemblyAngularVelocity  tbl6 .StartPinning()local Xb={Vector3.new(Ba.X,0x55,Ba.Z)}for cf,N in ipairs{{Radius=0x1c2,Steps=0b110},{Radius=0x384,Steps=0b1100},{Radius=0x546,Steps=0x12}}do for E=0,N.Steps-1 do local M=math.pi*0b10*E/N.Steps Xb[#Xb+1]=Vector3.new(Ba.X+math.cos(M)*N.Radius,0x55,Ba.Z+math.sin(M)*N.Radius)end end local Wb,la=0,0 for ch,_a in ipairs(Xb)do if not _G.UnlockFullMap or  genv3 .__FN99MapStreamRunId~=Pb then break end xb.CFrame=CFrame.new(_a)xb.AssemblyLinearVelocity=Vector3.zero xb.AssemblyAngularVelocity=Vector3.zero Wb+=1 if la<0b100 then local ca=_a la+=1 task.spawn(function()pcall(function()rb:RequestStreamAroundAsync(ca,0b11)end)la-=1 end)end task.wait(0.28)end xb.CFrame=ub xb.AssemblyLinearVelocity=wb xb.AssemblyAngularVelocity=yb local ma=os.clock()+0b100 while la>0 and os.clock()<ma do task.wait()end  tbl6 .SetEnabled(true) tbl6 .SetPolicy(Enum.StreamOutBehavior.LowMemory,Enum.StreamingIntegrityMode.Disabled) tbl6 .SetRadii(0x1000,0x1000)local Ga=RaycastParams.new()Ga.FilterType=Enum.RaycastFilterType.Exclude Ga.FilterDescendantsInstances={workspace:FindFirstChild"Characters",workspace:FindFirstChild"Items",workspace:FindFirstChild"Structures",qa}Ga.IgnoreWater=false local function Ab()local La={}for Aa=-0x4b0,0x4b0,0b1111000 do for Ca=-0x4b0,0x4b0,0x78 do if Aa*Aa+Ca*Ca<=0x15f900 then local Ka=Vector3.new(Ba.X+Aa,0x55,Ba.Z+Ca)local Ha=workspace:Raycast(Vector3.new(Ka.X,0x12c,Ka.Z),Vector3.new(0,-0b111110100,0),Ga)if not Ha then La[#La+1]=Ka end end end end return La end local Tb,Sb=#Ab(),0 local Yb=Tb for cn=1,0b11 do local Xa=Ab()Yb=#Xa if#Xa==0 then break end local ib={}for cq,gb in ipairs(Xa)do local db=false for ct,bb in ipairs(ib)do if(gb-bb).Magnitude<0b100000100 then db=true break end end if not db then ib[#ib+1]=gb end end if#ib==0 then break end for cq,qb in ipairs(ib)do if not _G.UnlockFullMap or  genv3 .__FN99MapStreamRunId~=Pb then break end xb.CFrame=CFrame.new(qb)xb.AssemblyLinearVelocity=Vector3.zero xb.AssemblyAngularVelocity=Vector3.zero Sb+=1 local sb=qb task.spawn(function()pcall(function()rb:RequestStreamAroundAsync(sb,0b11)end)end)task.wait(0.4)end task.wait(0.8)end xb.CFrame=ub xb.AssemblyLinearVelocity=wb xb.AssemblyAngularVelocity=yb task.wait(0.5)Yb=#Ab()local Vb,Lb,Eb= tbl6 .CountItems(),os.clock(),os.clock()+0b11 while os.clock()<Eb and os.clock()-Lb<0.6 do task.wait(0.2)local Kb= tbl6 .CountItems()if Kb~=Vb then Vb=Kb Lb=os.clock()end end local Ob=os.clock()+0b11 while not Nb and os.clock()<Ob do task.wait()end if _G.UnlockFullMap and  genv3 .__FN99MapStreamRunId==Pb then  fn3 ("Done",string.format("%d/%d zones + %d gap fixes | holes %d -> %d | %d items",Wb,#Xb,Sb,Tb,Yb,Vb),Wb==#Xb and Yb==0 and"check"or"triangle-alert",0b100)task.defer(function() genv3 .__FN99ExpandCompleting=true local ac=pcall(function() v20 :Set(false)end)if not ac then  genv3 .__FN99ExpandCompleting=false _G.UnlockFullMap=false end end)end end)end,
+		})
+
+		local Players2 = game:GetService("Players")
+		local VirtualUser = game:GetService("VirtualUser")
+		local localPlayer3 = Players2.LocalPlayer
+		_G.AntiAFK = false
+
+		v19:Toggle({
+			Title = "Anti AFK",
+			Default = false,
+			Callback = function(d)_G.AntiAFK=d if getgenv().AntiAFKConnection then getgenv().AntiAFKConnection:Disconnect()getgenv().AntiAFKConnection=nil end if d then local g=getconnections or get_signal_cons if g then for k2,k in pairs(g( localPlayer3 .Idled))do if k.Disable then k:Disable()elseif k.Disconnect then k:Disconnect()end end end getgenv().AntiAFKConnection= localPlayer3 .Idled:Connect(function()if not _G.AntiAFK then return end  VirtualUser :CaptureController() VirtualUser :ClickButton2(Vector2.new())end)end end,
+		})
+
+		local function fn15()
+			local function fn16(arg, arg2)
+				local ok = pcall(function()
+					setclipboard(arg2)
+				end)
+
+				fn3(arg, ok and "Copied to clipboard" or arg2, ok and "check" or "link", 3)
+			end
+
+			local function fn17(arg)
+				local request_ = http_request or request or syn and syn.request or fluxus and fluxus.request
+				if not request_ then
+					return nil
+				end
+
+				local ok, result = pcall(function()
+					return request_({
+						Url = arg,
+						Method = "GET",
+						Headers = { ["User-Agent"] = "RobloxBot/1.0", Accept = "application/json" },
+					})
+				end)
+
+				if not ok or not result or not result.Body then
+					return nil
+				end
+
+				local ok2, result2 = pcall(function()
+					return HttpService:JSONDecode(result.Body)
+				end)
+
+				local v21 = ok2 and result2 or nil
+				return v21
+			end
+
+			local function fn18(arg)
+				local str2 = tostring(math.max(tonumber(arg) or 0, 0))
+				local v21
+
+				repeat
+					str2, v21 = str2:gsub("^(%-?%d+)(%d%d%d)", "%1,%2")
+				until v21 == 0
+
+				return str2
+			end
+
+			local flag4 = false
+			local v21 = nil
+
+			local function fn19(arg)
+				if flag4 then
+					return
+				end
+				flag4 = true
+				v21:SetTitle("Syncing community...")
+				v21:SetDesc("Fetching live member and online counts from Discord.")
+				v21:SetImage("loader-circle", 34)
+
+				task.spawn(function()
+					local v22 = fn17("https://discord.com/api/v10/invites/mSrMzVuc3h?with_counts=true&with_expiration=true")
+
+					if v22 and v22.guild then
+						local guild = v22.guild
+						local str2 = guild.icon and "https://cdn.discordapp.com/icons/" .. guild.id .. "/" .. guild.icon .. ".png?size=1024" or "messages-square"
+						v21:SetTitle(guild.name or "99 Nights Community")
+						v21:SetDesc("<font color=\"#22C55E\"><b>LIVE</b></font>  Official community server" .. "\n\n<b>" .. fn18(v22.approximate_member_count) .. "</b> members" .. "   •   <b>" .. fn18(v22.approximate_presence_count) .. "</b> online\n<font color=\"#94A3B8\">discord.gg/mSrMzVuc3h</font>")
+						v21:SetImage(str2, 46)
+
+						if arg then
+							fn3("Discord", "Community stats updated", "refresh-cw", 2)
+						end
+					else
+						v21:SetTitle("Community unavailable")
+						v21:SetDesc("Discord did not return server information.\nUse Refresh stats to try again.")
+						v21:SetImage("wifi-off", 34)
+
+						if arg then
+							fn3("Discord", "Could not refresh server stats", "triangle-alert", 3)
+						end
+					end
+
+					flag4 = false
+				end)
+			end
+
+			v21 = v3:Section({ Title = "99 Nights Community", Icon = "users-round", Box = true, BoxBorder = true, Opened = true }):Paragraph({
+				Title = "Connecting to Discord...",
+				Desc = "Preparing the 99 Nights community card.",
+				Image = "messages-square",
+				ImageSize = 46,
+				Buttons = {
+					{
+						Title = "Copy invite",
+						Icon = "copy",
+						Variant = "Primary",
+						Callback = function() fn16 ("Discord","https://discord.gg/mSrMzVuc3h")end,
+					},
+					{
+						Title = "Refresh stats",
+						Icon = "refresh-cw",
+						Variant = "Secondary",
+						Callback = function() fn19 (true)end,
+					},
+				},
+			})
+
+			v3:Space()
+
+			v3:Section({ Title = "Why join?", Icon = "sparkles", Box = true, Opened = true }):Paragraph({
+				Title = "Survive smarter",
+				Desc = [[• Get script updates and announcements
+• Report bugs and receive support
+• Follow 99 Nights changes in one place]],
+				Image = "radio-tower",
+				ImageSize = 34,
+			})
+
+			task.spawn(function()
+				task.wait(3)
+
+				pcall(function()
+					fn19(false)
+				end)
+			end)
+
+			local v22 = v4:Section({ Title = "Latest Update", Icon = "badge-check", Box = true, BoxBorder = true, Opened = true }):Paragraph({
+				Title = "99 Nights — Stability & Automation Update",
+				Desc = [[<b>Added</b>
+• Dynamic Bring and Tree item catalogs with Select All in Multi dropdowns
+• Instant fishing catch and instant taming minigame helpers
+• Auto Grab Children, Auto Flower and direct Gun Aura damage
+• Full-map streaming sweep with adaptive gap recovery and real-item pinning
+• Fun item effects section (temporarily locked for a safer physics rewrite)
+
+<b>Changed</b>
+• Gun Aura now includes instant reload and avoids projectile obstruction
+• Godmode blocks only the two hunger warning popups
+• Map expansion uses low-memory streaming, batched requests and persistence
+• Multi-select controls now refresh automatically when the game adds new items
+
+<b>Fixed</b>
+• Reduced local-register pressure by isolating large runtime blocks
+• Fixed stale item ownership cleanup when automation stops
+• Fixed saved dropdown selections when new item names appear
+
+<font color="#94A3B8">The Fun physics section is locked temporarily while its replicated, low-load version is being finalized.</font>]],
+				Thumbnail = "https://raw.githubusercontent.com/caomod2077/test-public/refs/heads/main/AhaTok_me4i4i_306e5328-00d9-47b6-9c08-7816822afe2c_.jpg",
+				ThumbnailSize = 112,
+				Locked = false,
+			})
+
+			v22:SetTitle("99 Nights Script Update")
+
+			v22:SetDesc([[<b>Added</b>
+- Added new 300 item dropdown etc
+- Added Select All inside Multi dropdowns
+- Added Auto Flower
+- Added Auto Grab Children
+- Added Gun Aura
+- Added config, auto save, other options in Setting
+
+<b>Changed</b>
+- Reworked UI
+- Godmode no longer shows annoying hunger notifications
+- 100% fishing catch and 100% taming minigame are now instant
+- Expanding the map is faster and loads the full map
+- Chop Aura now works on all tree types
+
+<b>Fixed</b>
+- Fixed Grab Children across all sacks with more precise targeting
+- Fixed something idk i forgor]])
+
+			v4:Space()
+			local v23 = v4:Section({ Title = "Developer", Icon = "code-xml", Box = true, BoxBorder = true, Opened = true })
+
+			v23:Paragraph({
+				Title = "luau.25",
+				Desc = "Script developer and owner.\nJoin Discord for releases, support and bug reports.",
+				Image = "rbxassetid://82225829203828",
+				ImageSize = 46,
+				Locked = false,
+			})
+		end
+
+		RunService.Heartbeat:Wait()
+		fn15()
+		local v21 = _G
+		v21.LastPlantPos = nil
+		v21.LastPlantIdx = 0
+
+		local function fn16()
+			local str2 = tostring(json.name or "")
+			local str3 = ""
+			local v22 = nil
+			local v23 = nil
+
+			local function fn17(arg)
+				local match = tostring(arg or ""):match("^%s*(.-)%s*$")
+				if match == "" or match == "-- no configs --" or match == "__autosave" then
+					return nil
+				end
+
+				if match:find("[\\/:*?\"<>|]") then
+					return nil
+				end
+				return match
+			end
+
+			local function fn18()
+				if not configManager then
+					return {}
+				end
+
+				local ok, result = pcall(function()
+					return configManager:AllConfigs()
+				end)
+
+				if not ok or type(result) ~= "table" then
+					return {}
+				end
+				local tbl7 = {}
+
+				for _, v24 in ipairs(result) do
+					if v24 ~= "__autosave" then
+						table.insert(tbl7, v24)
+					end
+				end
+
+				table.sort(tbl7)
+				return tbl7
+			end
+
+			local function fn19()
+				if not v22 then
+					return
+				end
+				local tbl7 = fn18()
+
+				if #tbl7 == 0 then
+					tbl7 = { "-- no configs --" }
+				end
+
+				v22:Refresh(tbl7)
+			end
+
+			local v24 = v12:Section({ Title = "Config", Icon = "database", Box = true, BoxBorder = true, Opened = true })
+
+			if not configManager then
+				v24:Paragraph({
+					Title = "Config unavailable",
+					Desc = "This WindUI build did not provide ConfigManager.",
+					Image = "triangle-alert",
+					ImageSize = 34,
+				})
+			else
+				v24:Input({
+					Title = "Config Name",
+					Placeholder = "Type config name...",
+					Callback = function(c) str3 =tostring(c or"")end,
+				})
+
+				v24:Button({
+					Title = "Create Config",
+					Icon = "file-plus-2",
+					Callback = function()local p= fn17 ( str3 )if not p then  fn3 ("Config","Enter a valid config name first","triangle-alert",0b11)return end local r,q=pcall(function()local k= configManager :CreateConfig(p)if  v2 .PendingFlags then for i,j in pairs( v2 .PendingFlags)do k:Register(i,j)end end k:Save()end)if r then  str2 =p if  json .enabled then  fn5 (true,p)end  fn19 ()end  fn3 ("Config",r and("Created: "..p)or("Error: "..tostring(q)),r and"check"or"triangle-alert",0b11)end,
+				})
+
+				local tbl7 = fn18()
+
+				if #tbl7 == 0 then
+					tbl7 = { "-- no configs --" }
+				end
+
+				v22 = v24:Dropdown({
+					Title = "Select Config",
+					Values = tbl7,
+					Value = tbl7[1],
+					Callback = function(f)local j=type(f)=="table"and f[1]or f if j and j~="-- no configs --"then  str2 =j if  json .enabled then  fn5 (true,j)end end end,
+				})
+
+				v23 = v24:Toggle({
+					Title = "Auto Load Config",
+					Value = json.enabled == true,
+					Callback = function(e)local j,k=e==true, fn17 ( str2 )if j and not k then  fn5 (false,"")task.defer(function() v23 :Set(false)end)if not UIBuilding and not  flag3 then  fn3 ("Config","Select config before enabling auto load","triangle-alert",0b11)end return end  fn5 (j,k or"")if not UIBuilding and not  flag3 then  fn3 ("Config",j and("Auto load set: "..k)or"Auto load disabled","check",0b10)end end,
+				})
+
+				v24:Toggle({
+					Title = "Auto Save Config",
+					Value = flag2,
+					Callback = function(c) flag2 =c==true  fn4 ()if  flag2 then  fn6 ()end if not UIBuilding and not  flag3 then  fn3 ("Config", flag2 and"Auto save enabled"or"Auto save disabled","check",0b10)end end,
+				})
+
+				v24:Button({
+					Title = "Load Config",
+					Icon = "download",
+					Callback = function()local m= fn17 ( str2 )if not m then  fn3 ("Config","Select config first","triangle-alert",0b11)return end  flag3 =true local o,n=pcall(function()local k= configManager :CreateConfig(m)if  v2 .PendingFlags then for i,j in pairs( v2 .PendingFlags)do k:Register(i,j)end end k:Load()end)task.delay(1,function() flag3 =false  fn8 ()end) fn3 ("Config",o and("Loaded: "..m)or("Error: "..tostring(n)),o and"check"or"triangle-alert",0b11)end,
+				})
+
+				v24:Button({
+					Title = "Overwrite Config",
+					Icon = "save",
+					Callback = function()local m= fn17 ( str2 )if not m then  fn3 ("Config","Select config first","triangle-alert",0b11)return end local o,n=pcall(function()local k= configManager :CreateConfig(m)if  v2 .PendingFlags then for i,j in pairs( v2 .PendingFlags)do k:Register(i,j)end end k:Save()end) fn3 ("Config",o and("Overwritten: "..m)or("Error: "..tostring(n)),o and"check"or"triangle-alert",0b11)end,
+				})
+
+				v24:Button({
+					Title = "Delete Config",
+					Icon = "trash-2",
+					Callback = function()local m= fn17 ( str2 )if not m then  fn3 ("Config","Select config first","triangle-alert",0b11)return end local n,o=pcall(function()if  configManager .DeleteConfig then return  configManager :DeleteConfig(m)end return  configManager :CreateConfig(m):Delete()end)if n and o~=false then if  json .name==m then  fn5 (false,"")if  v23 then  v23 :Set(false)end end  str2 ="" fn19 ()end  fn3 ("Config",n and o~=false and("Deleted: "..m)or"Delete failed",n and o~=false and"check"or"triangle-alert",0b11)end,
+				})
+
+				v24:Button({
+					Title = "Refresh Config List",
+					Icon = "refresh-cw",
+					Callback = function() fn19 () fn3 ("Config","Config list refreshed","check",0b10)end,
+				})
+			end
+
+			v12:Space()
+			local settingsInterface = fn9(v12:Section({ Title = "Interface", Icon = "panel-top", Box = true, BoxBorder = true, Opened = true }), "Settings_Interface")
+
+			settingsInterface:Keybind({
+				Title = "Toggle UI Key",
+				Flag = "Settings_UIToggleKey",
+				Value = "RightShift",
+				Callback = function(f)local h=typeof(f)=="EnumItem"and f.Name or tostring(f or"")local j=Enum.KeyCode[h]if j then  v2 :SetToggleKey(j)end end,
+			})
+
+			settingsInterface:Slider({
+				Title = "UI Scale",
+				Desc = "Default: 0.9",
+				Flag = "Settings_UIScale09",
+				Value = { Min = 0.65, Max = 1.15, Default = 0.9 },
+				Step = 0.05,
+				Callback = function(c) v2 :SetUIScale(math.clamp(tonumber(c)or 0.9,0.65,1.15))end,
+			})
+
+			settingsInterface:Toggle({
+				Title = "Notifications",
+				Flag = "Settings_Notifications",
+				Value = true,
+				Callback = function(c) flag =c==true end,
+			})
+
+			settingsInterface:Button({
+				Title = "Center Window",
+				Icon = "scan",
+				Callback = function() v2 :SetToTheCenter() fn3 ("Interface","Window moved to the center","check",0b10)end,
+			})
+
+			v12:Space()
+			local settingsAppearance = fn9(v12:Section({ Title = "Appearance", Icon = "palette", Box = true, BoxBorder = true, Opened = true }), "Settings_Appearance")
+			local tbl7 = {}
+
+			for k in pairs(lib:GetThemes()) do
+				table.insert(tbl7, k)
+			end
+
+			table.sort(tbl7)
+
+			settingsAppearance:Dropdown({
+				Title = "Select Theme",
+				Flag = "Settings_SelectedTheme",
+				Values = tbl7,
+				Value = theme,
+				Callback = function(e) theme =type(e)=="table"and e[1]or e end,
+			})
+
+			settingsAppearance:Button({
+				Title = "Apply Theme",
+				Callback = function()if  theme then  lib :SetTheme( theme ) fn2 () fn3 ("Theme Applied","Now using theme: ".. theme ,"check",0b10)end end,
+			})
+
+			local v25 = settingsAppearance:Input({
+				Title = "Background ID / URL",
+				Flag = "Settings_BackgroundImage",
+				Value = str,
+				Placeholder = "Asset ID or https:// image URL",
+				Callback = function(d)local g= fn (d)if g then  str =g  v2 :SetBackgroundImage(g) fn2 ()end end,
+			})
+
+			settingsAppearance:Slider({
+				Title = "Background Transparency",
+				Desc = "0 is solid and 1 is fully transparent",
+				Flag = "Settings_BackgroundTransparency",
+				Value = { Min = 0, Max = 1, Default = n2 },
+				Step = 0.1,
+				Callback = function(c) n2 =math.clamp(tonumber(c)or 0.6,0,1) v2 :SetBackgroundImageTransparency( n2 ) fn2 ()end,
+			})
+
+			settingsAppearance:Button({
+				Title = "Restore Default Background",
+				Icon = "rotate-ccw",
+				Callback = function() str ="rbxassetid://133610205520685" v2 :SetBackgroundImage"rbxassetid://133610205520685" v25 :Set"rbxassetid://133610205520685" fn2 () fn3 ("Appearance","Default background restored","check",0b10)end,
+			})
+
+			v12:Space()
+
+			v12:Section({ Title = "About", Icon = "circle-help", Box = true, Opened = true }):Paragraph({
+				Title = "99 Nights in the Forest",
+				Desc = [[Modern WindUI build
+Configs: WindUI/99NightsInTheForest/config
+Preferences: Xander_99Nights/WindowPrefs.json]],
+				Image = "info",
+				ImageSize = 34,
+			})
+		end
+
+		RunService.Heartbeat:Wait()
+		fn16()
+		fn7()
+
+		local function fn17()
+			if type(fn13) == "function" then
+				fn13()
+			end
+
+			local genv4 = getgenv and getgenv() or _G
+			genv4.Fn_Running = false
+			genv4.fn_running = false
+		end
+
+		v2:OnClose(function()
+			fn6()
+			fn17()
+		end)
+
+		v2:OnDestroy(fn17)
+	end
+end)
